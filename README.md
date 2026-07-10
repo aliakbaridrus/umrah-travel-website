@@ -1,41 +1,64 @@
-# KSA Tour — Laravel integration notes
+# KSA Tour Travel
 
-Files added in this workspace are meant to be dropped into a Laravel project to preserve the original `index.html` look and animations with organized assets.
+Website company profile untuk biro perjalanan Umrah, dibangun dengan
+**Laravel 12** (backend) + **Inertia.js + React** (frontend) + **Tailwind CSS v4**.
 
-Files added:
+## Struktur Proyek
 
-- `resources/views/layouts/app.blade.php` — base layout linking assets and external SDKs
-- `resources/views/welcome.blade.php` — page view (contains navbar + hero; other sections moved to assets)
-- `public/css/app.css` — extracted CSS styles
-- `public/js/app.js` — extracted JS behaviors (menu, contact form, elementSdk init)
-- `routes/web.php` — example route to serve `welcome`
+```
+app/Http/Controllers/HomeController.php   # Menyiapkan data halaman (termasuk daftar foto galeri)
+routes/web.php                            # Satu route: "/"
+resources/views/app.blade.php             # Root HTML (dimuat sekali oleh Inertia)
+resources/css/app.css                     # Tema Tailwind (warna, font) + animasi kustom
+resources/js/
+  app.jsx                                 # Entry point Inertia + React
+  Pages/Home.jsx                          # Menyusun seluruh section halaman utama
+  Components/                             # Navbar, Hero, Stats, Packages, Gallery, About, Contact, Footer
+  hooks/                                  # useActiveSection (nav aktif saat scroll), useReveal (animasi muncul)
+public/images/album/                      # Taruh foto di sini untuk galeri (lihat di bawah)
+```
 
-How to use:
+## Menjalankan di Lokal
 
-1. Create or use an existing Laravel project.
-   ```bash
-   composer create-project laravel/laravel ksa-tour
-   cd ksa-tour
-   ```
-2. Copy the files from this workspace into the matching locations in your Laravel project (overwrite or merge as needed):
-   - `resources/views/layouts/app.blade.php`
-   - `resources/views/welcome.blade.php`
-   - `public/css/app.css`
-   - `public/js/app.js`
-   - merge the snippet from `routes/web.php` into your project's `routes/web.php`
+Butuh PHP 8.2+, Composer, dan Node.js 18+.
 
-3. Start the dev server:
-   ```bash
-   php artisan serve
-   ```
+```bash
+composer install
+npm install
+cp .env.example .env   # jika belum ada .env
+php artisan key:generate
 
-Notes & caveats:
+npm run dev             # jalankan Vite (auto-reload saat edit React/CSS)
+php artisan serve       # di terminal terpisah, jalankan server Laravel
+```
 
-- This setup preserves the original Tailwind CDN usage and lucide icons via CDN. For production prefer building Tailwind with npm and compiling assets.
-- The workspace references `/_sdk/element_sdk.js` and `/_sdk/data_sdk.js` (present in original site). Ensure those endpoints exist in your deployment or remove the `elementSdk` initialization in `public/js/app.js`.
-- I extracted the primary styles and scripts; some large inline SVGs or repeated HTML were truncated in the view for brevity — you can copy any missing SVG blocks from the original `index.html` into `resources/views/welcome.blade.php`.
+Buka `http://127.0.0.1:8000`.
 
-If you want, saya bisa:
+Untuk build produksi:
 
-- Memindahkan seluruh HTML (lengkap) ke `welcome.blade.php` sehingga tidak perlu menyalin manual.
-- Mengubah ke build pipeline (Tailwind + Vite) agar assets ter-compile untuk produksi.
+```bash
+npm run build
+```
+
+## Menambahkan Foto ke Galeri
+
+Bagian **Galeri** di halaman utama otomatis menampilkan semua foto yang ada
+di folder:
+
+```
+public/images/album/
+```
+
+Cukup taruh file `.jpg`, `.jpeg`, `.png`, `.webp`, atau `.gif` di folder
+tersebut, lalu refresh halaman — tidak perlu edit kode atau database. Foto
+bisa diklik untuk dilihat dalam ukuran penuh (lightbox) dengan navigasi
+sebelumnya/berikutnya.
+
+## Catatan
+
+- Session/cache/queue memakai driver `file`/`sync` (bukan database) karena
+  proyek ini tidak memerlukan data tersimpan — cukup untuk company profile
+  tanpa backend admin.
+- Semua konten (paket, kontak, dsb.) ada di masing-masing komponen React di
+  `resources/js/Components/`, tinggal diedit langsung untuk mengubah teks,
+  harga, atau menambah paket baru.
