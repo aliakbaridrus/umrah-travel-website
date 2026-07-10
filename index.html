@@ -1,0 +1,1285 @@
+<!doctype html>
+<html lang="id" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KSA Tour Travel - Umrah</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              navy: "#0c1a2e",
+              "navy-light": "#162d4a",
+              gold: "#d4af37",
+              "gold-light": "#e8cc6e",
+              cream: "#faf6ed",
+              "dark-green": "#1f4f3f",
+            },
+            fontFamily: {
+              heading: ["'Playfair Display'", "serif"],
+              body: ["'Plus Jakarta Sans'", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="public/css/app.css" />
+  </head>
+
+  <body class="h-full font-body bg-cream text-navy overflow-auto">
+    <!-- ==================== NAVBAR ==================== -->
+    <nav
+      id="navbar"
+      class="fixed top-0 left-0 w-full z-50 transition-all duration-300"
+      style="background: rgba(12, 26, 46, 0.95); backdrop-filter: blur(10px)"
+    >
+      <div
+        class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16"
+      >
+        <!-- Logo -->
+        <a href="#beranda" class="flex items-center gap-2">
+          <div
+            class="w-9 h-9 rounded-full flex items-center justify-center"
+            style="background: linear-gradient(135deg, #d4af37, #b8960c)"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#0c1a2e"
+              stroke-width="2.5"
+            >
+              <path d="M12 2L15 8H9L12 2Z" />
+              <rect x="6" y="8" width="12" height="12" rx="1" />
+              <path d="M12 8V20" />
+              <path d="M6 14H18" />
+            </svg>
+          </div>
+          <span class="font-heading font-bold text-gold text-lg tracking-wide"
+            >KSA Tour Travel</span
+          >
+        </a>
+
+        <!-- Desktop Nav -->
+        <div class="hidden md:flex items-center gap-8">
+          <a
+            href="#beranda"
+            class="nav-link text-sm text-white/90 hover:text-gold font-medium transition-colors active"
+            data-nav
+            >Beranda</a
+          >
+          <a
+            href="#paket"
+            class="nav-link text-sm text-white/90 hover:text-gold font-medium transition-colors"
+            data-nav
+            >Paket Umrah</a
+          >
+          <a
+            href="#tentang"
+            class="nav-link text-sm text-white/90 hover:text-gold font-medium transition-colors"
+            data-nav
+            >Tentang Kami</a
+          >
+          <a
+            href="#kontak"
+            class="nav-link text-sm text-white/90 hover:text-gold font-medium transition-colors"
+            data-nav
+            >Kontak</a
+          >
+        </div>
+
+        <!-- Hamburger -->
+        <button
+          id="menu-btn"
+          class="md:hidden text-gold"
+          aria-label="Toggle menu"
+        >
+          <i data-lucide="menu" style="width: 24px; height: 24px"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div
+        id="mobile-menu"
+        class="mobile-menu flex-col md:hidden bg-navy-light border-t border-gold/10"
+      >
+        <a
+          href="#beranda"
+          class="px-6 py-3 text-white/90 hover:text-gold hover:bg-white/5 text-sm font-medium"
+          data-nav-m
+          >Beranda</a
+        >
+        <a
+          href="#paket"
+          class="px-6 py-3 text-white/90 hover:text-gold hover:bg-white/5 text-sm font-medium"
+          data-nav-m
+          >Paket Umrah</a
+        >
+        <a
+          href="#tentang"
+          class="px-6 py-3 text-white/90 hover:text-gold hover:bg-white/5 text-sm font-medium"
+          data-nav-m
+          >Tentang Kami</a
+        >
+        <a
+          href="#kontak"
+          class="px-6 py-3 text-white/90 hover:text-gold hover:bg-white/5 text-sm font-medium"
+          data-nav-m
+          >Kontak</a
+        >
+      </div>
+    </nav>
+
+    <!-- ==================== HERO ==================== -->
+    <section
+      id="beranda"
+      class="hero-bg min-h-[90%] flex items-center relative"
+    >
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-32 relative z-10 w-full">
+        <div class="flex flex-col lg:flex-row items-center gap-12">
+          <!-- Text -->
+          <div class="flex-1 text-center lg:text-left">
+            <div
+              class="anim-fade inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold/30 bg-gold/5 mb-6"
+            >
+              <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+              <span
+                class="text-gold text-xs font-medium tracking-wider uppercase"
+                >Terpercaya &amp; Berpengalaman</span
+              >
+            </div>
+            <h1
+              class="anim-fade anim-delay-1 font-heading text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-4"
+            >
+              Wujudkan Ibadah<br /><span class="text-gold">Umrah</span> Anda
+            </h1>
+            <p
+              class="anim-fade anim-delay-2 text-white/70 text-base sm:text-lg max-w-lg mb-8 leading-relaxed mx-auto lg:mx-0"
+            >
+              Bersama KSA Tour Travel, perjalanan ibadah Anda ke Tanah Suci akan
+              menjadi pengalaman yang nyaman, aman, dan penuh kekhusyukan.
+            </p>
+            <div
+              class="anim-fade anim-delay-3 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start"
+            >
+              <a
+                href="#paket"
+                class="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-lg font-semibold text-sm text-navy transition-all hover:scale-105"
+                style="background: linear-gradient(135deg, #d4af37, #e8cc6e)"
+              >
+                <i data-lucide="star" style="width: 18px; height: 18px"></i>
+                Lihat Paket Umrah
+              </a>
+              <a
+                href="#kontak"
+                class="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-lg border border-white/20 text-white hover:border-gold hover:text-gold font-medium text-sm transition-all"
+              >
+                <i data-lucide="phone" style="width: 16px; height: 16px"></i>
+                Hubungi Kami
+              </a>
+            </div>
+          </div>
+
+          <!-- Mosque SVG -->
+          <div class="flex-1 flex justify-center anim-fade anim-delay-2">
+            <div class="mosque-svg">
+              <svg
+                viewBox="0 0 300 280"
+                width="320"
+                height="300"
+                class="max-w-full"
+              >
+                <defs>
+                  <linearGradient id="gd1" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#d4af37" stop-opacity="0.9" />
+                    <stop
+                      offset="100%"
+                      stop-color="#b8960c"
+                      stop-opacity="0.7"
+                    />
+                  </linearGradient>
+                  <linearGradient id="gd2" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#e8cc6e" stop-opacity="0.3" />
+                    <stop
+                      offset="100%"
+                      stop-color="#d4af37"
+                      stop-opacity="0.1"
+                    />
+                  </linearGradient>
+                </defs>
+                <rect
+                  x="50"
+                  y="180"
+                  width="200"
+                  height="80"
+                  rx="4"
+                  fill="url(#gd1)"
+                  opacity="0.15"
+                />
+                <rect
+                  x="60"
+                  y="185"
+                  width="180"
+                  height="70"
+                  rx="3"
+                  fill="none"
+                  stroke="url(#gd1)"
+                  stroke-width="0.5"
+                />
+                <ellipse cx="150" cy="130" rx="65" ry="55" fill="url(#gd2)" />
+                <ellipse
+                  cx="150"
+                  cy="130"
+                  rx="65"
+                  ry="55"
+                  fill="none"
+                  stroke="#d4af37"
+                  stroke-width="1.5"
+                />
+                <circle
+                  cx="150"
+                  cy="78"
+                  r="8"
+                  fill="none"
+                  stroke="#d4af37"
+                  stroke-width="1.5"
+                />
+                <circle cx="153" cy="78" r="6" fill="#0c1a2e" />
+                <line
+                  x1="150"
+                  y1="65"
+                  x2="150"
+                  y2="70"
+                  stroke="#d4af37"
+                  stroke-width="1.5"
+                />
+                <rect
+                  x="35"
+                  y="100"
+                  width="14"
+                  height="160"
+                  rx="2"
+                  fill="url(#gd1)"
+                  opacity="0.2"
+                />
+                <rect
+                  x="35"
+                  y="100"
+                  width="14"
+                  height="160"
+                  rx="2"
+                  fill="none"
+                  stroke="#d4af37"
+                  stroke-width="0.8"
+                />
+                <ellipse cx="42" cy="100" rx="10" ry="14" fill="url(#gd2)" />
+                <ellipse
+                  cx="42"
+                  cy="100"
+                  rx="10"
+                  ry="14"
+                  fill="none"
+                  stroke="#d4af37"
+                  stroke-width="0.8"
+                />
+                <circle cx="42" cy="87" r="3" fill="#d4af37" opacity="0.6" />
+                <rect
+                  x="251"
+                  y="100"
+                  width="14"
+                  height="160"
+                  rx="2"
+                  fill="url(#gd1)"
+                  opacity="0.2"
+                />
+                <rect
+                  x="251"
+                  y="100"
+                  width="14"
+                  height="160"
+                  rx="2"
+                  fill="none"
+                  stroke="#d4af37"
+                  stroke-width="0.8"
+                />
+                <ellipse cx="258" cy="100" rx="10" ry="14" fill="url(#gd2)" />
+                <ellipse
+                  cx="258"
+                  cy="100"
+                  rx="10"
+                  ry="14"
+                  fill="none"
+                  stroke="#d4af37"
+                  stroke-width="0.8"
+                />
+                <circle cx="258" cy="87" r="3" fill="#d4af37" opacity="0.6" />
+                <rect
+                  x="130"
+                  y="210"
+                  width="40"
+                  height="50"
+                  rx="20"
+                  fill="url(#gd1)"
+                  opacity="0.25"
+                />
+                <rect
+                  x="130"
+                  y="210"
+                  width="40"
+                  height="50"
+                  rx="20"
+                  fill="none"
+                  stroke="#d4af37"
+                  stroke-width="1"
+                />
+                <rect
+                  x="85"
+                  y="200"
+                  width="18"
+                  height="28"
+                  rx="9"
+                  fill="none"
+                  stroke="#d4af37"
+                  stroke-width="0.8"
+                  opacity="0.5"
+                />
+                <rect
+                  x="197"
+                  y="200"
+                  width="18"
+                  height="28"
+                  rx="9"
+                  fill="none"
+                  stroke="#d4af37"
+                  stroke-width="0.8"
+                  opacity="0.5"
+                />
+                <circle cx="50" cy="40" r="1.5" fill="#d4af37" opacity="0.5" />
+                <circle cx="250" cy="50" r="1" fill="#d4af37" opacity="0.4" />
+                <circle cx="100" cy="25" r="1" fill="#d4af37" opacity="0.3" />
+                <circle cx="220" cy="30" r="1.5" fill="#d4af37" opacity="0.4" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="absolute bottom-0 left-0 w-full gold-line"></div>
+    </section>
+
+    <!-- ==================== STATS ==================== -->
+    <section class="bg-navy py-8 border-b border-gold/10">
+      <div
+        class="max-w-5xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-6 text-center"
+      >
+        <div>
+          <span class="font-heading text-2xl sm:text-3xl font-bold text-gold"
+            >500+</span
+          >
+          <p class="text-white/50 text-xs mt-1">Jamaah Terlayani</p>
+        </div>
+        <div>
+          <span class="font-heading text-2xl sm:text-3xl font-bold text-gold"
+            >10+</span
+          >
+          <p class="text-white/50 text-xs mt-1">Tahun Pengalaman</p>
+        </div>
+        <div>
+          <span class="font-heading text-2xl sm:text-3xl font-bold text-gold"
+            >4.9</span
+          >
+          <p class="text-white/50 text-xs mt-1">Rating Kepuasan</p>
+        </div>
+        <div>
+          <span class="font-heading text-2xl sm:text-3xl font-bold text-gold"
+            >100%</span
+          >
+          <p class="text-white/50 text-xs mt-1">Izin Resmi</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAKET UMRAH ==================== -->
+    <section id="paket" class="py-20 pattern-islamic">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-14">
+          <span
+            class="text-gold text-xs font-semibold tracking-widest uppercase"
+            >Pilihan Paket</span
+          >
+          <h2
+            class="font-heading text-3xl sm:text-4xl font-bold text-navy mt-2"
+          >
+            Paket Umrah Kami
+          </h2>
+          <div class="w-16 h-0.5 bg-gold mx-auto mt-4"></div>
+          <p class="text-navy/60 mt-4 max-w-xl mx-auto text-sm">
+            Pilih paket yang sesuai dengan kebutuhan dan budget Anda. Semua
+            paket sudah termasuk fasilitas lengkap.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <!-- Silver -->
+          <div
+            class="card-hover bg-white rounded-2xl overflow-hidden shadow-md border border-navy/5"
+          >
+            <div class="bg-navy p-6 text-center relative">
+              <span
+                class="pkg-badge text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider"
+                >Silver</span
+              >
+              <p class="font-heading text-3xl font-bold text-white mt-4">
+                9 Hari
+              </p>
+              <p class="text-white/50 text-sm mt-1">Paket Hemat</p>
+            </div>
+            <div class="p-6">
+              <p class="text-center mb-5">
+                <span class="font-heading text-2xl font-bold text-dark-green"
+                  >Rp 25 Juta</span
+                >
+                <span class="text-navy/40 text-xs">/orang</span>
+              </p>
+              <ul class="space-y-2.5 text-sm text-navy/70">
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="check-circle"
+                    style="
+                      width: 16px;
+                      height: 16px;
+                      color: #d4af37;
+                      flex-shrink: 0;
+                      margin-top: 2px;
+                    "
+                  ></i
+                  >Tiket pesawat PP
+                </li>
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="check-circle"
+                    style="
+                      width: 16px;
+                      height: 16px;
+                      color: #d4af37;
+                      flex-shrink: 0;
+                      margin-top: 2px;
+                    "
+                  ></i
+                  >Hotel Bintang 3
+                </li>
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="check-circle"
+                    style="
+                      width: 16px;
+                      height: 16px;
+                      color: #d4af37;
+                      flex-shrink: 0;
+                      margin-top: 2px;
+                    "
+                  ></i
+                  >Visa Umrah
+                </li>
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="check-circle"
+                    style="
+                      width: 16px;
+                      height: 16px;
+                      color: #d4af37;
+                      flex-shrink: 0;
+                      margin-top: 2px;
+                    "
+                  ></i
+                  >Transportasi AC
+                </li>
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="check-circle"
+                    style="
+                      width: 16px;
+                      height: 16px;
+                      color: #d4af37;
+                      flex-shrink: 0;
+                      margin-top: 2px;
+                    "
+                  ></i
+                  >Makan 3x sehari
+                </li>
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="check-circle"
+                    style="
+                      width: 16px;
+                      height: 16px;
+                      color: #d4af37;
+                      flex-shrink: 0;
+                      margin-top: 2px;
+                    "
+                  ></i
+                  >Pembimbing ibadah
+                </li>
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="check-circle"
+                    style="
+                      width: 16px;
+                      height: 16px;
+                      color: #d4af37;
+                      flex-shrink: 0;
+                      margin-top: 2px;
+                    "
+                  ></i
+                  >Perlengkapan umrah
+                </li>
+              </ul>
+              <a
+                href="#kontak"
+                class="mt-6 block text-center py-2.5 rounded-lg border-2 border-gold text-gold font-semibold text-sm hover:bg-gold hover:text-navy transition-all"
+                >Daftar Sekarang</a
+              >
+            </div>
+          </div>
+
+          <!-- Gold -->
+          <div
+            class="card-hover bg-white rounded-2xl overflow-hidden shadow-xl border-2 border-gold relative"
+          >
+            <div
+              class="absolute -top-0 left-1/2 -translate-x-1/2 bg-gold text-navy text-[10px] font-bold px-4 py-1 rounded-b-lg uppercase tracking-widest"
+            >
+              Terpopuler
+            </div>
+            <div
+              class="bg-gradient-to-br from-navy to-navy-light p-6 text-center"
+            >
+              <span
+                class="pkg-badge text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider"
+                >Gold</span
+              >
+              <p class="font-heading text-3xl font-bold text-white mt-4">
+                12 Hari
+              </p>
+              <p class="text-white/50 text-sm mt-1">Paket Favorit</p>
+            </div>
+            <div class="p-6">
+              <p class="text-center mb-5">
+                <span class="font-heading text-2xl font-bold text-dark-green"
+                  >Rp 35 Juta</span
+                >
+                <span class="text-navy/40 text-xs">/orang</span>
+              </p>
+              <ul class="space-y-2.5 text-sm text-navy/70">
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="check-circle"
+                    style="
+                      width: 16px;
+                      height: 16px;
+                      color: #d4af37;
+                      flex-shrink: 0;
+                      margin-top: 2px;
+                    "
+                  ></i
+                  >Tiket pesawat PP
+                </li>
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="check-circle"
+                    style="
+                      width: 16px;
+                      height: 16px;
+                      color: #d4af37;
+                      flex-shrink: 0;
+                      margin-top: 2px;
+                    "
+                  ></i
+                  >Hotel Bintang 4 ⭐
+                </li>
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="check-circle"
+                    style="
+                      width: 16px;
+                      height: 16px;
+                      color: #d4af37;
+                      flex-shrink: 0;
+                      margin-top: 2px;
+                    "
+                  ></i
+                  >Visa Umrah
+                </li>
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="check-circle"
+                    style="
+                      width: 16px;
+                      height: 16px;
+                      color: #d4af37;
+                      flex-shrink: 0;
+                      margin-top: 2px;
+                    "
+                  ></i
+                  >Transportasi VIP
+                </li>
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="check-circle"
+                    style="
+                      width: 16px;
+                      height: 16px;
+                      color: #d4af37;
+                      flex-shrink: 0;
+                      margin-top: 2px;
+                    "
+                  ></i
+                  >Makan 3x sehari (menu pilihan)
+                </li>
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="check-circle"
+                    style="
+                      width: 16px;
+                      height: 16px;
+                      color: #d4af37;
+                      flex-shrink: 0;
+                      margin-top: 2px;
+                    "
+                  ></i
+                  >Pembimbing ibadah berpengalaman
+                </li>
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="check-circle"
+                    style="
+                      width: 16px;
+                      height: 16px;
+                      color: #d4af37;
+                      flex-shrink: 0;
+                      margin-top: 2px;
+                    "
+                  ></i
+                  >City tour Madinah
+                </li>
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="check-circle"
+                    style="
+                      width: 16px;
+                      height: 16px;
+                      color: #d4af37;
+                      flex-shrink: 0;
+                      margin-top: 2px;
+                    "
+                  ></i
+                  >Perlengkapan umrah premium
+                </li>
+              </ul>
+              <a
+                href="#kontak"
+                class="mt-6 block text-center py-2.5 rounded-lg font-semibold text-sm text-navy transition-all hover:scale-105"
+                style="background: linear-gradient(135deg, #d4af37, #e8cc6e)"
+                >Daftar Sekarang</a
+              >
+            </div>
+          </div>
+
+          <!-- Platinum -->
+          <div
+            class="card-hover bg-white rounded-2xl overflow-hidden shadow-md border border-navy/5"
+          >
+            <div class="bg-navy p-6 text-center">
+              <span
+                class="pkg-badge text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider"
+                >Platinum</span
+              >
+              <p class="font-heading text-3xl font-bold text-white mt-4">
+                14 Hari
+              </p>
+              <p class="text-white/50 text-sm mt-1">Paket Eksklusif</p>
+            </div>
+            <div class="p-6">
+              <p class="text-center mb-5">
+                <span class="font-heading text-2xl font-bold text-dark-green"
+                  >Rp 50 Juta</span
+                >
+                <span class="text-navy/40 text-xs">/orang</span>
+              </p>
+              <ul class="space-y-2.5 text-sm text-navy/70">
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="check-circle"
+                    style="
+                      width: 16px;
+                      height: 16px;
+                      color: #d4af37;
+                      flex-shrink: 0;
+                      margin-top: 2px;
+                    "
+                  ></i
+                  >Tiket pesawat PP (Business)
+                </li>
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="check-circle"
+                    style="
+                      width: 16px;
+                      height: 16px;
+                      color: #d4af37;
+                      flex-shrink: 0;
+                      margin-top: 2px;
+                    "
+                  ></i
+                  >Hotel Bintang 5 dekat Haram
+                </li>
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="check-circle"
+                    style="
+                      width: 16px;
+                      height: 16px;
+                      color: #d4af37;
+                      flex-shrink: 0;
+                      margin-top: 2px;
+                    "
+                  ></i
+                  >Visa Umrah prioritas
+                </li>
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="check-circle"
+                    style="
+                      width: 16px;
+                      height: 16px;
+                      color: #d4af37;
+                      flex-shrink: 0;
+                      margin-top: 2px;
+                    "
+                  ></i
+                  >Transportasi VIP pribadi
+                </li>
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="check-circle"
+                    style="
+                      width: 16px;
+                      height: 16px;
+                      color: #d4af37;
+                      flex-shrink: 0;
+                      margin-top: 2px;
+                    "
+                  ></i
+                  >Makan 3x (restoran premium)
+                </li>
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="check-circle"
+                    style="
+                      width: 16px;
+                      height: 16px;
+                      color: #d4af37;
+                      flex-shrink: 0;
+                      margin-top: 2px;
+                    "
+                  ></i
+                  >Ustadz pembimbing pribadi
+                </li>
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="check-circle"
+                    style="
+                      width: 16px;
+                      height: 16px;
+                      color: #d4af37;
+                      flex-shrink: 0;
+                      margin-top: 2px;
+                    "
+                  ></i
+                  >City tour Makkah &amp; Madinah
+                </li>
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="check-circle"
+                    style="
+                      width: 16px;
+                      height: 16px;
+                      color: #d4af37;
+                      flex-shrink: 0;
+                      margin-top: 2px;
+                    "
+                  ></i
+                  >Handling bagasi &amp; lounge
+                </li>
+              </ul>
+              <a
+                href="#kontak"
+                class="mt-6 block text-center py-2.5 rounded-lg border-2 border-gold text-gold font-semibold text-sm hover:bg-gold hover:text-navy transition-all"
+                >Daftar Sekarang</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Fasilitas Umum -->
+        <div class="mt-16">
+          <h3
+            class="font-heading text-2xl font-bold text-center text-navy mb-8"
+          >
+            Fasilitas Umum Semua Paket
+          </h3>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div
+              class="bg-white rounded-xl p-5 text-center shadow-sm border border-navy/5"
+            >
+              <div
+                class="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center mx-auto mb-3"
+              >
+                <i
+                  data-lucide="plane"
+                  style="width: 22px; height: 22px; color: #d4af37"
+                ></i>
+              </div>
+              <p class="text-sm font-semibold text-navy">Tiket Pesawat</p>
+              <p class="text-xs text-navy/50 mt-1">Pulang-pergi</p>
+            </div>
+            <div
+              class="bg-white rounded-xl p-5 text-center shadow-sm border border-navy/5"
+            >
+              <div
+                class="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center mx-auto mb-3"
+              >
+                <i
+                  data-lucide="building"
+                  style="width: 22px; height: 22px; color: #d4af37"
+                ></i>
+              </div>
+              <p class="text-sm font-semibold text-navy">Hotel</p>
+              <p class="text-xs text-navy/50 mt-1">Dekat Masjidil Haram</p>
+            </div>
+            <div
+              class="bg-white rounded-xl p-5 text-center shadow-sm border border-navy/5"
+            >
+              <div
+                class="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center mx-auto mb-3"
+              >
+                <i
+                  data-lucide="utensils"
+                  style="width: 22px; height: 22px; color: #d4af37"
+                ></i>
+              </div>
+              <p class="text-sm font-semibold text-navy">Konsumsi</p>
+              <p class="text-xs text-navy/50 mt-1">3 kali sehari</p>
+            </div>
+            <div
+              class="bg-white rounded-xl p-5 text-center shadow-sm border border-navy/5"
+            >
+              <div
+                class="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center mx-auto mb-3"
+              >
+                <i
+                  data-lucide="shield-check"
+                  style="width: 22px; height: 22px; color: #d4af37"
+                ></i>
+              </div>
+              <p class="text-sm font-semibold text-navy">Asuransi</p>
+              <p class="text-xs text-navy/50 mt-1">Perjalanan lengkap</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TENTANG KAMI ==================== -->
+    <section id="tentang" class="py-20 bg-navy relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10 pattern-islamic"></div>
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 relative z-10">
+        <div class="text-center mb-12">
+          <span
+            class="text-gold text-xs font-semibold tracking-widest uppercase"
+            >Tentang</span
+          >
+          <h2
+            class="font-heading text-3xl sm:text-4xl font-bold text-white mt-2"
+          >
+            Tentang KSA Tour Travel
+          </h2>
+          <div class="w-16 h-0.5 bg-gold mx-auto mt-4"></div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-10 items-center">
+          <div>
+            <p class="text-white/70 leading-relaxed text-sm">
+              KSA Tour Travel adalah biro perjalanan ibadah umrah yang
+              berpengalaman lebih dari 10 tahun dalam melayani jamaah Indonesia.
+              Kami berkomitmen memberikan pelayanan terbaik dengan harga yang
+              terjangkau, sehingga setiap jamaah dapat menjalankan ibadah umrah
+              dengan nyaman dan tenang. Dengan izin resmi dari Kementerian
+              Agama, kami menjamin keamanan dan kenyamanan perjalanan ibadah
+              Anda.
+            </p>
+            <div class="grid grid-cols-2 gap-4 mt-8">
+              <div class="bg-white/5 rounded-xl p-4 border border-gold/10">
+                <i
+                  data-lucide="award"
+                  style="width: 28px; height: 28px; color: #d4af37"
+                  class="mb-2"
+                ></i>
+                <p class="text-white font-semibold text-sm">Izin Resmi</p>
+                <p class="text-white/40 text-xs mt-1">Kemenag RI</p>
+              </div>
+              <div class="bg-white/5 rounded-xl p-4 border border-gold/10">
+                <i
+                  data-lucide="users"
+                  style="width: 28px; height: 28px; color: #d4af37"
+                  class="mb-2"
+                ></i>
+                <p class="text-white font-semibold text-sm">Tim Profesional</p>
+                <p class="text-white/40 text-xs mt-1">Berpengalaman</p>
+              </div>
+              <div class="bg-white/5 rounded-xl p-4 border border-gold/10">
+                <i
+                  data-lucide="heart-handshake"
+                  style="width: 28px; height: 28px; color: #d4af37"
+                  class="mb-2"
+                ></i>
+                <p class="text-white font-semibold text-sm">Pelayanan Prima</p>
+                <p class="text-white/40 text-xs mt-1">24/7 Support</p>
+              </div>
+              <div class="bg-white/5 rounded-xl p-4 border border-gold/10">
+                <i
+                  data-lucide="sparkles"
+                  style="width: 28px; height: 28px; color: #d4af37"
+                  class="mb-2"
+                ></i>
+                <p class="text-white font-semibold text-sm">Harga Transparan</p>
+                <p class="text-white/40 text-xs mt-1">
+                  Tanpa biaya tersembunyi
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-center">
+            <div
+              class="relative w-72 h-72 rounded-2xl overflow-hidden"
+              style="
+                background: linear-gradient(
+                  135deg,
+                  rgba(212, 175, 55, 0.1),
+                  rgba(31, 79, 63, 0.2)
+                );
+              "
+            >
+              <div class="absolute inset-0 flex items-center justify-center">
+                <svg viewBox="0 0 200 200" width="200" height="200">
+                  <circle
+                    cx="100"
+                    cy="100"
+                    r="80"
+                    fill="none"
+                    stroke="#d4af37"
+                    stroke-width="0.5"
+                    opacity="0.3"
+                  />
+                  <circle
+                    cx="100"
+                    cy="100"
+                    r="60"
+                    fill="none"
+                    stroke="#d4af37"
+                    stroke-width="0.5"
+                    opacity="0.2"
+                  />
+                  <rect
+                    x="75"
+                    y="75"
+                    width="50"
+                    height="50"
+                    fill="#d4af37"
+                    opacity="0.15"
+                    rx="2"
+                  />
+                  <rect
+                    x="75"
+                    y="75"
+                    width="50"
+                    height="50"
+                    fill="none"
+                    stroke="#d4af37"
+                    stroke-width="1.5"
+                    rx="2"
+                  />
+                  <line
+                    x1="75"
+                    y1="90"
+                    x2="125"
+                    y2="90"
+                    stroke="#d4af37"
+                    stroke-width="0.8"
+                    opacity="0.6"
+                  />
+                  <text
+                    x="100"
+                    y="108"
+                    text-anchor="middle"
+                    font-family="'Playfair Display',serif"
+                    font-size="11"
+                    fill="#d4af37"
+                    opacity="0.8"
+                  >
+                    KSA
+                  </text>
+                  <circle
+                    cx="100"
+                    cy="100"
+                    r="40"
+                    fill="none"
+                    stroke="#d4af37"
+                    stroke-width="0.3"
+                    stroke-dasharray="4 4"
+                    opacity="0.4"
+                  />
+                  <circle
+                    cx="100"
+                    cy="100"
+                    r="50"
+                    fill="none"
+                    stroke="#d4af37"
+                    stroke-width="0.3"
+                    stroke-dasharray="4 4"
+                    opacity="0.3"
+                  />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== KONTAK ==================== -->
+    <section id="kontak" class="py-20 pattern-islamic">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-12">
+          <span
+            class="text-gold text-xs font-semibold tracking-widest uppercase"
+            >Hubungi Kami</span
+          >
+          <h2
+            class="font-heading text-3xl sm:text-4xl font-bold text-navy mt-2"
+          >
+            Kontak
+          </h2>
+          <div class="w-16 h-0.5 bg-gold mx-auto mt-4"></div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+          <!-- Info Kontak -->
+          <div class="space-y-5">
+            <div
+              class="bg-white rounded-xl p-5 shadow-sm border border-navy/5 flex items-start gap-4"
+            >
+              <div
+                class="w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center flex-shrink-0"
+              >
+                <i
+                  data-lucide="map-pin"
+                  style="width: 20px; height: 20px; color: #d4af37"
+                ></i>
+              </div>
+              <div>
+                <p class="font-semibold text-navy text-sm">Alamat Kantor</p>
+                <p class="text-navy/60 text-xs mt-1 leading-relaxed">
+                  Grand Galaxy City, Jl. Boulevard Raya RGA No.38, Jaka Setia,
+                  Kec. Bekasi Sel., Kota Bks, Jawa Barat 17147
+                </p>
+              </div>
+            </div>
+            <div
+              class="bg-white rounded-xl p-5 shadow-sm border border-navy/5 flex items-start gap-4"
+            >
+              <div
+                class="w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center flex-shrink-0"
+              >
+                <i
+                  data-lucide="phone"
+                  style="width: 20px; height: 20px; color: #d4af37"
+                ></i>
+              </div>
+              <div>
+                <p class="font-semibold text-navy text-sm">Telepon</p>
+                <p class="text-navy/60 text-xs mt-1">+62 812-3456-7890</p>
+              </div>
+            </div>
+            <div
+              class="bg-white rounded-xl p-5 shadow-sm border border-navy/5 flex items-start gap-4"
+            >
+              <div
+                class="w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center flex-shrink-0"
+              >
+                <i
+                  data-lucide="mail"
+                  style="width: 20px; height: 20px; color: #d4af37"
+                ></i>
+              </div>
+              <div>
+                <p class="font-semibold text-navy text-sm">Email</p>
+                <p class="text-navy/60 text-xs mt-1">info@ksatourtravel.com</p>
+              </div>
+            </div>
+            <div
+              class="bg-white rounded-xl p-5 shadow-sm border border-navy/5 flex items-start gap-4"
+            >
+              <div
+                class="w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center flex-shrink-0"
+              >
+                <i
+                  data-lucide="clock"
+                  style="width: 20px; height: 20px; color: #d4af37"
+                ></i>
+              </div>
+              <div>
+                <p class="font-semibold text-navy text-sm">Jam Operasional</p>
+                <p class="text-navy/60 text-xs mt-1">
+                  Senin - Sabtu: 08.00 - 17.00 WIB
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Form -->
+          <div class="bg-white rounded-xl p-6 shadow-sm border border-navy/5">
+            <h3 class="font-heading font-bold text-navy text-lg mb-4">
+              Kirim Pesan
+            </h3>
+            <form id="contact-form" class="space-y-4">
+              <div>
+                <label
+                  for="cf-name"
+                  class="text-xs font-medium text-navy/70 block mb-1"
+                  >Nama Lengkap</label
+                >
+                <input
+                  id="cf-name"
+                  type="text"
+                  required
+                  class="w-full px-4 py-2.5 rounded-lg border border-navy/10 text-sm focus:outline-none focus:border-gold transition-colors"
+                  placeholder="Masukkan nama Anda"
+                />
+              </div>
+              <div>
+                <label
+                  for="cf-phone"
+                  class="text-xs font-medium text-navy/70 block mb-1"
+                  >No. WhatsApp</label
+                >
+                <input
+                  id="cf-phone"
+                  type="tel"
+                  required
+                  class="w-full px-4 py-2.5 rounded-lg border border-navy/10 text-sm focus:outline-none focus:border-gold transition-colors"
+                  placeholder="08xxxxxxxxxx"
+                />
+              </div>
+              <div>
+                <label
+                  for="cf-pkg"
+                  class="text-xs font-medium text-navy/70 block mb-1"
+                  >Paket yang Diminati</label
+                >
+                <select
+                  id="cf-pkg"
+                  class="w-full px-4 py-2.5 rounded-lg border border-navy/10 text-sm focus:outline-none focus:border-gold transition-colors bg-white"
+                >
+                  <option value="">Pilih paket</option>
+                  <option>Silver - 9 Hari</option>
+                  <option>Gold - 12 Hari</option>
+                  <option>Platinum - 14 Hari</option>
+                </select>
+              </div>
+              <div>
+                <label
+                  for="cf-msg"
+                  class="text-xs font-medium text-navy/70 block mb-1"
+                  >Pesan</label
+                >
+                <textarea
+                  id="cf-msg"
+                  rows="3"
+                  class="w-full px-4 py-2.5 rounded-lg border border-navy/10 text-sm focus:outline-none focus:border-gold transition-colors resize-none"
+                  placeholder="Tulis pesan Anda..."
+                ></textarea>
+              </div>
+              <button
+                type="submit"
+                class="w-full py-2.5 rounded-lg font-semibold text-sm text-navy transition-all hover:scale-[1.02]"
+                style="background: linear-gradient(135deg, #d4af37, #e8cc6e)"
+              >
+                <span id="btn-text">Kirim Pesan</span>
+              </button>
+              <div
+                id="form-success"
+                class="hidden text-center py-3 rounded-lg bg-dark-green/10 text-dark-green text-sm font-medium"
+              >
+                ✅ Pesan berhasil dikirim! Kami akan segera menghubungi Anda.
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-navy py-10 border-t border-gold/10">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
+        <div class="flex items-center justify-center gap-2 mb-4">
+          <div
+            class="w-8 h-8 rounded-full flex items-center justify-center"
+            style="background: linear-gradient(135deg, #d4af37, #b8960c)"
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#0c1a2e"
+              stroke-width="2.5"
+            >
+              <path d="M12 2L15 8H9L12 2Z" />
+              <rect x="6" y="8" width="12" height="12" rx="1" />
+            </svg>
+          </div>
+          <span class="font-heading font-bold text-gold">KSA Tour Travel</span>
+        </div>
+        <p class="text-white/30 text-xs mb-6">
+          Melayani perjalanan ibadah umrah dengan sepenuh hati
+        </p>
+        <div class="gold-line max-w-xs mx-auto mb-6"></div>
+        <p class="text-white/20 text-[11px]">
+          © 2025 KSA Tour Travel. Semua hak dilindungi.
+        </p>
+      </div>
+    </footer>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <!-- Harus diletakkan di bagian bawah body, sebelum </body> -->
+    <script src="public/js/cf-iframe.js"></script>
+    <script src="public/js/app.js"></script>
+  </body>
+</html>
