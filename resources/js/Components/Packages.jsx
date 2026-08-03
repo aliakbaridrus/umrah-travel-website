@@ -1,110 +1,295 @@
-import { CheckCircle, Plane, Building, Utensils, ShieldCheck } from "lucide-react";
+import { useState, useMemo } from "react";
+import {
+  CheckCircle,
+  Plane,
+  Building,
+  Utensils,
+  ShieldCheck,
+  Search,
+  SlidersHorizontal,
+  RotateCcw,
+  Star,
+  Calendar,
+  Sparkles,
+  ChevronDown,
+  ArrowUpDown,
+  Tag,
+  Check
+} from "lucide-react";
 
 const PACKAGES = [
   {
-    tier: "Silver",
+    id: "silver-9",
+    tier: "Silver Saver",
     days: "9 Hari",
-    tagline: "Paket Hemat",
-    price: "Rp 25 Juta",
+    tagline: "Paket Hemat & Nyaman",
+    priceNum: 25500000,
+    price: "Rp 25.5 Juta",
+    hotelStar: 3,
+    hotelName: "Hotel Al-Kiswah / Setaraf (Makkah)",
+    airline: "Batik / Lion Air (Direct)",
+    month: "September 2026",
+    monthsAvailable: ["September 2026", "Oktober 2026"],
     popular: false,
+    badge: "Hemat",
     features: [
-      "Tiket pesawat PP",
-      "Hotel Bintang 3",
-      "Visa Umrah",
-      "Transportasi AC",
-      "Makan 3x sehari",
-      "Pembimbing ibadah",
-      "Perlengkapan umrah",
+      "Tiket pesawat PP Direct",
+      "Hotel Bintang 3 (Jarak ±500m)",
+      "Visa Umrah Resmi",
+      "Bus AC Executive",
+      "Makan 3x sehari (Indonesian Food)",
+      "Pembimbing Ibadah (Muthawwif)",
+      "Perlengkapan Umrah Lengkap",
     ],
   },
   {
-    tier: "Gold",
+    id: "gold-12",
+    tier: "Gold Favorit",
     days: "12 Hari",
-    tagline: "Paket Favorit",
-    price: "Rp 35 Juta",
+    tagline: "Paket Paling Laris & Nyaman",
+    priceNum: 34900000,
+    price: "Rp 34.9 Juta",
+    hotelStar: 4,
+    hotelName: "Anjum / Grand Plaza (Depan Masjid)",
+    airline: "Saudia Airlines (Direct Flight)",
+    month: "Oktober 2026",
+    monthsAvailable: ["September 2026", "Oktober 2026", "November 2026"],
     popular: true,
+    badge: "Terfavorit",
     features: [
-      "Tiket pesawat PP",
-      "Hotel Bintang 4",
-      "Visa Umrah",
-      "Transportasi VIP",
-      "Makan 3x sehari (menu pilihan)",
-      "Pembimbing ibadah berpengalaman",
-      "City tour Madinah",
-      "Perlengkapan umrah premium",
+      "Tiket pesawat PP Direct Saudia",
+      "Hotel Bintang 4 (Pelataran Masjid)",
+      "Visa Umrah Prioritas",
+      "Transportasi VIP Bus 2024",
+      "Makan 3x Sehari (Menu Spesial)",
+      "City Tour Madinah & Makkah",
+      "Kereta Cepat Haramain Express",
+      "Perlengkapan Umrah Premium",
     ],
   },
   {
-    tier: "Platinum",
+    id: "platinum-14",
+    tier: "Platinum VIP",
     days: "14 Hari",
-    tagline: "Paket Eksklusif",
-    price: "Rp 50 Juta",
-    popular: false,
+    tagline: "Paket Eksklusif Tanpa Beban",
+    priceNum: 49500000,
+    price: "Rp 49.5 Juta",
+    hotelStar: 5,
+    hotelName: "Pulman Zamzam / FairMont Clock Tower",
+    airline: "Garuda Indonesia / Saudia",
+    month: "November 2026",
+    monthsAvailable: ["September 2026", "Oktober 2026", "November 2026", "Desember 2026"],
+    popular: true,
+    badge: "Eksklusif",
     features: [
-      "Tiket pesawat PP (Business)",
-      "Hotel Bintang 5 dekat Haram",
-      "Visa Umrah prioritas",
-      "Transportasi VIP pribadi",
-      "Makan 3x (restoran premium)",
-      "Ustadz pembimbing pribadi",
-      "City tour Makkah & Madinah",
-      "Handling bagasi & lounge",
+      "Tiket pesawat PP Direct Premium",
+      "Hotel Bintang 5 Ring 1 (Haram View)",
+      "Visa Umrah Prioritas Fast-Track",
+      "Kereta Cepat Haramain Business Class",
+      "Makan 3x (Buffet International)",
+      "Ustadz Pembimbing Pribadi",
+      "Handling Bagasi Full Service & Lounge",
+      "City Tour Lengkap + Thaif Tour",
     ],
   },
+  {
+    id: "ramadhan-12",
+    tier: "Special Ramadhan",
+    days: "12 Hari",
+    tagline: "Lailatul Qadr & Awal Ramadhan",
+    priceNum: 42000000,
+    price: "Rp 42.0 Juta",
+    hotelStar: 4,
+    hotelName: "Hotel Movienpick / Setaraf",
+    airline: "Saudia Airlines Direct",
+    month: "Ramadhan 2027",
+    monthsAvailable: ["Ramadhan 2027"],
+    popular: false,
+    badge: "Special Ramadhan",
+    features: [
+      "Penerbangan Direct Makkah",
+      "Hotel Bintang 4 Sangat Dekat",
+      "Sahur & Buka Puasa Buffet Spesial",
+      "Bimbingan Tarawih & Itikaf",
+      "Kereta Cepat Haramain Express",
+      "Air Zamzam 5 Liter & Souvenir",
+    ],
+  },
+  {
+    id: "turkey-12",
+    tier: "Umrah Plus Turkey",
+    days: "12 Hari",
+    tagline: "Ziarah 2 Negara (KSA + Istanbul)",
+    priceNum: 46500000,
+    price: "Rp 46.5 Juta",
+    hotelStar: 4,
+    hotelName: "Istanbul 5★ + Makkah 4★",
+    airline: "Turkish Airlines",
+    month: "Desember 2026",
+    monthsAvailable: ["November 2026", "Desember 2026"],
+    popular: false,
+    badge: "Plus Turkey",
+    features: [
+      "City Tour Istanbul & Bosphorus Cruise",
+      "Tiket Pesawat Full Service",
+      "Hotel Bintang 4 & 5 Pilihan",
+      "Makan 3x Sehari Kuliner Khas",
+      "Visa Umrah + Visa Turkey",
+      "Guide Lokal Professional di Turkey",
+    ],
+  },
+  {
+    id: "royal-vvip-10",
+    tier: "Royal VVIP Haramain",
+    days: "10 Hari",
+    tagline: "Kenyamanan Maksimal Suite Clock Tower",
+    priceNum: 62000000,
+    price: "Rp 62.0 Juta",
+    hotelStar: 5,
+    hotelName: "Raffles Makkah Palace (Suite Room)",
+    airline: "Emirates / Garuda Business Class",
+    month: "Desember 2026",
+    monthsAvailable: ["Desember 2026", "Ramadhan 2027"],
+    popular: false,
+    badge: "Royal VVIP",
+    features: [
+      "Business Class Airline Seats",
+      "Hotel Bintang 5 Suite Direct Kaaba View",
+      "Personal Butler & Private Transport GMC",
+      "Kereta Cepat First Class",
+      "Handling Airport VIP Lounge Privatisasi",
+      "Ziarah Exclusive Custom Schedule",
+    ],
+  },
+];
+
+const MONTH_OPTIONS = [
+  "Semua Bulan",
+  "September 2026",
+  "Oktober 2026",
+  "November 2026",
+  "Desember 2026",
+  "Ramadhan 2027",
+];
+
+const STAR_OPTIONS = [
+  { label: "Semua Hotel", value: 0 },
+  { label: "⭐ 3 Bintang", value: 3 },
+  { label: "⭐⭐ 4 Bintang", value: 4 },
+  { label: "⭐⭐⭐ 5 Bintang", value: 5 },
+];
+
+const PRICE_RANGES = [
+  { label: "Semua Harga", min: 0, max: Infinity },
+  { label: "< Rp 30 Juta", min: 0, max: 30000000 },
+  { label: "Rp 30 - 45 Juta", min: 30000000, max: 45000000 },
+  { label: "> Rp 45 Juta", min: 45000000, max: Infinity },
+];
+
+const PRESET_TAGS = [
+  { label: "Semua Paket", filterKey: "all" },
+  { label: "🔥 Terfavorit", filterKey: "popular" },
+  { label: "🏨 Hotel Bintang 5", filterKey: "star5" },
+  { label: "✈️ Direct Saudia", filterKey: "saudia" },
+  { label: "🌙 Special Ramadhan", filterKey: "ramadhan" },
+  { label: "🌍 Umrah Plus Turkey", filterKey: "turkey" },
 ];
 
 const FACILITIES = [
-  { icon: Plane, title: "Tiket Pesawat", desc: "Pulang-pergi" },
-  { icon: Building, title: "Hotel", desc: "Dekat Masjidil Haram" },
-  { icon: Utensils, title: "Konsumsi", desc: "3 kali sehari" },
-  { icon: ShieldCheck, title: "Asuransi", desc: "Perjalanan lengkap" },
+  { icon: Plane, title: "Tiket Pesawat PP", desc: "Maskapai Internasional Ternama" },
+  { icon: Building, title: "Hotel Pilihan", desc: "Sangat Dekat Masjidil Haram" },
+  { icon: Utensils, title: "Konsumsi Nusantara", desc: "3 Kali Sehari Menu Selera Indonesia" },
+  { icon: ShieldCheck, title: "Asuransi & Handling", desc: "Perlengkapan & Pendampingan Full" },
 ];
 
+function StarRating({ count }) {
+  return (
+    <div className="flex items-center gap-0.5 text-gold">
+      {Array.from({ length: count }).map((_, i) => (
+        <Star key={i} size={14} className="fill-gold" />
+      ))}
+    </div>
+  );
+}
+
 function PackageCard({ pkg }) {
+  const waText = encodeURIComponent(
+    `Assalamu'alaikum Admin KSA Tour, saya tertarik untuk bertanya/mendaftar paket ${pkg.tier} (${pkg.days}) dengan harga ${pkg.price}. Mohon info detailnya.`
+  );
+
   return (
     <div
-      className={`card-hover bg-white rounded-2xl overflow-hidden relative ${
-        pkg.popular ? "shadow-xl border-2 border-gold" : "shadow-md border border-navy/5"
+      className={`card-hover bg-white rounded-2xl overflow-hidden relative flex flex-col justify-between ${
+        pkg.popular ? "shadow-xl border-2 border-gold" : "shadow-md border border-navy/10"
       }`}
     >
       {pkg.popular && (
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 bg-gold text-navy text-[10px] font-bold px-4 py-1 rounded-b-lg uppercase tracking-widest">
-          Terpopuler
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 bg-gold text-navy text-[10px] font-bold px-4 py-1 rounded-b-lg uppercase tracking-widest z-10 shadow-sm">
+          {pkg.badge}
         </div>
       )}
-      <div
-        className={`p-6 text-center ${
-          pkg.popular ? "bg-gradient-to-br from-navy to-navy-light" : "bg-navy"
-        }`}
-      >
-        <span className="pkg-badge text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-          {pkg.tier}
-        </span>
-        <p className="font-heading text-3xl font-bold text-white mt-4">{pkg.days}</p>
-        <p className="text-white/50 text-sm mt-1">{pkg.tagline}</p>
-      </div>
-      <div className="p-6">
-        <p className="text-center mb-5">
-          <span className="font-heading text-2xl font-bold text-dark-green">{pkg.price}</span>
-          <span className="text-navy/40 text-xs">/orang</span>
-        </p>
-        <ul className="space-y-2.5 text-sm text-navy/70">
-          {pkg.features.map((feature) => (
-            <li key={feature} className="flex items-start gap-2">
-              <CheckCircle size={16} className="text-gold flex-shrink-0 mt-0.5" />
-              {feature}
-            </li>
-          ))}
-        </ul>
-        <a
-          href="#kontak"
-          className={`mt-6 block text-center py-2.5 rounded-lg font-semibold text-sm transition-all ${
+
+      <div>
+        <div
+          className={`p-6 text-center relative ${
             pkg.popular
-              ? "text-navy hover:scale-105 bg-gradient-to-br from-gold to-gold-light"
-              : "border-2 border-gold text-gold hover:bg-gold hover:text-navy"
+              ? "bg-gradient-to-br from-navy via-navy-light to-navy"
+              : "bg-navy"
           }`}
         >
-          Daftar Sekarang
+          <div className="flex items-center justify-between gap-2 mb-2">
+            <span className="pkg-badge text-[11px] font-semibold px-3 py-1 rounded-full uppercase tracking-wider">
+              {pkg.days}
+            </span>
+            <div className="bg-white/10 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/10">
+              <StarRating count={pkg.hotelStar} />
+            </div>
+          </div>
+
+          <h3 className="font-heading text-2xl font-bold text-white mt-2">{pkg.tier}</h3>
+          <p className="text-gold-light/90 text-xs mt-1 font-medium">{pkg.tagline}</p>
+
+          <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-center gap-1.5 text-white/70 text-xs">
+            <Calendar size={13} className="text-gold" />
+            <span>{pkg.month}</span>
+          </div>
+        </div>
+
+        <div className="p-6">
+          <div className="text-center mb-5 pb-4 border-b border-navy/5">
+            <span className="font-heading text-3xl font-extrabold text-dark-green tracking-tight">
+              {pkg.price}
+            </span>
+            <span className="text-navy/40 text-xs ml-1 font-medium">/ jemaah</span>
+            <p className="text-[11px] text-navy/50 mt-1 flex items-center justify-center gap-1">
+              <Building size={12} className="text-gold" />
+              {pkg.hotelName}
+            </p>
+          </div>
+
+          <ul className="space-y-2.5 text-xs sm:text-sm text-navy/80">
+            {pkg.features.map((feature) => (
+              <li key={feature} className="flex items-start gap-2">
+                <CheckCircle size={16} className="text-gold flex-shrink-0 mt-0.5" />
+                <span>{feature}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div className="p-6 pt-0 mt-auto">
+        <a
+          href={`https://wa.me/6281234567890?text=${waText}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`block text-center py-3 rounded-xl font-semibold text-sm transition-all shadow-sm ${
+            pkg.popular
+              ? "text-navy hover:scale-[1.02] bg-gradient-to-r from-gold via-gold-light to-gold shadow-gold/20"
+              : "border-2 border-gold text-navy hover:bg-gold hover:text-navy"
+          }`}
+        >
+          Daftar via WhatsApp
         </a>
       </div>
     </div>
@@ -112,44 +297,315 @@ function PackageCard({ pkg }) {
 }
 
 export default function Packages() {
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedMonth, setSelectedMonth] = useState("Semua Bulan");
+  const [selectedStar, setSelectedStar] = useState(0);
+  const [selectedPriceRangeIndex, setSelectedPriceRangeIndex] = useState(0);
+  const [activeTag, setActiveTag] = useState("all");
+  const [sortBy, setSortBy] = useState("default"); // 'default', 'price-low', 'price-high', 'duration'
+
+  // Apply quick tags
+  const handleTagClick = (tagKey) => {
+    setActiveTag(tagKey);
+    if (tagKey === "all") {
+      setSelectedStar(0);
+      setSelectedMonth("Semua Bulan");
+      setSelectedPriceRangeIndex(0);
+      setSearchQuery("");
+    } else if (tagKey === "popular") {
+      setSearchQuery("");
+    } else if (tagKey === "star5") {
+      setSelectedStar(5);
+    } else if (tagKey === "saudia") {
+      setSearchQuery("Saudia");
+    } else if (tagKey === "ramadhan") {
+      setSelectedMonth("Ramadhan 2027");
+    } else if (tagKey === "turkey") {
+      setSearchQuery("Turkey");
+    }
+  };
+
+  // Reset filters
+  const resetFilters = () => {
+    setSearchQuery("");
+    setSelectedMonth("Semua Bulan");
+    setSelectedStar(0);
+    setSelectedPriceRangeIndex(0);
+    setActiveTag("all");
+    setSortBy("default");
+  };
+
+  // Filter & Sort Logic
+  const filteredPackages = useMemo(() => {
+    return PACKAGES.filter((pkg) => {
+      // 1. Search Query
+      if (searchQuery.trim() !== "") {
+        const query = searchQuery.toLowerCase();
+        const matchesQuery =
+          pkg.tier.toLowerCase().includes(query) ||
+          pkg.tagline.toLowerCase().includes(query) ||
+          pkg.hotelName.toLowerCase().includes(query) ||
+          pkg.airline.toLowerCase().includes(query) ||
+          pkg.features.some((f) => f.toLowerCase().includes(query));
+
+        if (!matchesQuery) return false;
+      }
+
+      // 2. Month Filter
+      if (selectedMonth !== "Semua Bulan") {
+        if (!pkg.monthsAvailable.includes(selectedMonth)) return false;
+      }
+
+      // 3. Hotel Star Filter
+      if (selectedStar !== 0) {
+        if (pkg.hotelStar !== selectedStar) return false;
+      }
+
+      // 4. Price Range Filter
+      const priceRange = PRICE_RANGES[selectedPriceRangeIndex];
+      if (pkg.priceNum < priceRange.min || pkg.priceNum > priceRange.max) {
+        return false;
+      }
+
+      // 5. Preset Tag Filter
+      if (activeTag === "popular" && !pkg.popular) return false;
+
+      return true;
+    }).sort((a, b) => {
+      if (sortBy === "price-low") return a.priceNum - b.priceNum;
+      if (sortBy === "price-high") return b.priceNum - a.priceNum;
+      if (sortBy === "duration") {
+        const durA = parseInt(a.days);
+        const durB = parseInt(b.days);
+        return durB - durA;
+      }
+      return 0;
+    });
+  }, [searchQuery, selectedMonth, selectedStar, selectedPriceRangeIndex, activeTag, sortBy]);
+
   return (
     <section id="paket" className="py-20 pattern-islamic">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="text-center mb-14">
-          <span className="text-gold text-xs font-semibold tracking-widest uppercase">
-            Pilihan Paket
+        {/* Section Header */}
+        <div className="text-center mb-10">
+          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gold/10 border border-gold/30 text-gold text-xs font-bold tracking-widest uppercase mb-3">
+            <Sparkles size={13} />
+            Pilihan Paket Terlengkap
           </span>
-          <h2 className="font-heading text-3xl sm:text-4xl font-bold text-navy mt-2">
-            Paket Umrah Kami
+          <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-navy">
+            Temukan Paket Umrah Sesuai Keinginan
           </h2>
-          <div className="w-16 h-0.5 bg-gold mx-auto mt-4" />
-          <p className="text-navy/60 mt-4 max-w-xl mx-auto text-sm">
-            Pilih paket yang sesuai dengan kebutuhan dan budget Anda. Semua paket
-            sudah termasuk fasilitas lengkap.
+          <div className="w-16 h-1 bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mt-4 rounded-full" />
+          <p className="text-navy/70 mt-3 max-w-xl mx-auto text-sm sm:text-base leading-relaxed">
+            Gunakan bar filter & pencarian di bawah ini untuk menyaring jadwal keberangkatan, kelas hotel, serta budget yang Anda rencanakan.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6">
-          {PACKAGES.map((pkg) => (
-            <PackageCard key={pkg.tier} pkg={pkg} />
-          ))}
+        {/* --- BAR PENCARIAN & FILTER INTERAKTIF --- */}
+        <div className="bg-white rounded-2xl shadow-xl border border-navy/10 p-5 sm:p-6 mb-10 backdrop-blur-lg">
+          {/* Top Search Input Row */}
+          <div className="flex flex-col md:flex-row gap-3 mb-5">
+            <div className="relative flex-1">
+              <Search
+                size={18}
+                className="absolute left-4 top-1/2 -translate-y-1/2 text-navy/40"
+              />
+              <input
+                type="text"
+                placeholder="Cari nama paket, hotel, maskapai (misal: Saudia, Bintang 5, Turkey)..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full pl-11 pr-4 py-3 rounded-xl border border-navy/15 text-sm text-navy placeholder:text-navy/40 focus:outline-none focus:border-gold transition-all"
+              />
+              {searchQuery && (
+                <button
+                  onClick={() => setSearchQuery("")}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-navy/40 hover:text-navy bg-navy/5 px-2 py-1 rounded-md"
+                >
+                  Hapus
+                </button>
+              )}
+            </div>
+
+            {/* Sort Dropdown */}
+            <div className="relative min-w-[200px]">
+              <div className="flex items-center gap-2 border border-navy/15 rounded-xl px-3.5 py-3 bg-cream/30 text-xs font-semibold text-navy">
+                <ArrowUpDown size={15} className="text-gold flex-shrink-0" />
+                <select
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value)}
+                  className="w-full bg-transparent border-none focus:outline-none text-navy cursor-pointer font-medium"
+                >
+                  <option value="default">Urutkan: Standard</option>
+                  <option value="price-low">Harga: Termurah ➔ Termahal</option>
+                  <option value="price-high">Harga: Termahal ➔ Termurah</option>
+                  <option value="duration">Durasi: Terpanjang (Hari)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          {/* Detailed Filters Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-navy/10">
+            {/* Filter 1: Bulan Keberangkatan */}
+            <div>
+              <label className="block text-xs font-bold text-navy uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                <Calendar size={14} className="text-gold" />
+                Bulan Keberangkatan
+              </label>
+              <select
+                value={selectedMonth}
+                onChange={(e) => setSelectedMonth(e.target.value)}
+                className="w-full py-2.5 px-3 rounded-xl border border-navy/15 text-xs text-navy font-medium bg-white focus:outline-none focus:border-gold"
+              >
+                {MONTH_OPTIONS.map((m) => (
+                  <option key={m} value={m}>
+                    {m}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* Filter 2: Kelas Hotel */}
+            <div>
+              <label className="block text-xs font-bold text-navy uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                <Building size={14} className="text-gold" />
+                Kelas Hotel
+              </label>
+              <select
+                value={selectedStar}
+                onChange={(e) => setSelectedStar(Number(e.target.value))}
+                className="w-full py-2.5 px-3 rounded-xl border border-navy/15 text-xs text-navy font-medium bg-white focus:outline-none focus:border-gold"
+              >
+                {STAR_OPTIONS.map((star) => (
+                  <option key={star.value} value={star.value}>
+                    {star.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* Filter 3: Estimasi Biaya */}
+            <div>
+              <label className="block text-xs font-bold text-navy uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                <SlidersHorizontal size={14} className="text-gold" />
+                Rentang Biaya
+              </label>
+              <select
+                value={selectedPriceRangeIndex}
+                onChange={(e) => setSelectedPriceRangeIndex(Number(e.target.value))}
+                className="w-full py-2.5 px-3 rounded-xl border border-navy/15 text-xs text-navy font-medium bg-white focus:outline-none focus:border-gold"
+              >
+                {PRICE_RANGES.map((range, index) => (
+                  <option key={range.label} value={index}>
+                    {range.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          {/* Preset Filter Tags */}
+          <div className="mt-4 pt-4 border-t border-navy/5 flex items-center justify-between flex-wrap gap-2">
+            <div className="flex items-center gap-1.5 flex-wrap">
+              <span className="text-xs font-bold text-navy/60 mr-1 flex items-center gap-1">
+                <Tag size={12} className="text-gold" /> Quick Tag:
+              </span>
+              {PRESET_TAGS.map((tag) => {
+                const isActive = activeTag === tag.filterKey;
+                return (
+                  <button
+                    key={tag.filterKey}
+                    onClick={() => handleTagClick(tag.filterKey)}
+                    className={`px-3 py-1 rounded-full text-xs font-semibold transition-all ${
+                      isActive
+                        ? "bg-navy text-gold shadow-sm"
+                        : "bg-cream text-navy/70 hover:bg-navy/10"
+                    }`}
+                  >
+                    {tag.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Status & Reset Button */}
+            <div className="flex items-center gap-3 ml-auto text-xs">
+              <span className="text-navy/60 font-medium">
+                Menampilkan <strong className="text-navy">{filteredPackages.length}</strong> dari {PACKAGES.length} paket
+              </span>
+              {(searchQuery ||
+                selectedMonth !== "Semua Bulan" ||
+                selectedStar !== 0 ||
+                selectedPriceRangeIndex !== 0 ||
+                activeTag !== "all" ||
+                sortBy !== "default") && (
+                <button
+                  onClick={resetFilters}
+                  className="inline-flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-semibold text-red-600 hover:bg-red-50 transition-all border border-red-200"
+                >
+                  <RotateCcw size={13} />
+                  Reset Filter
+                </button>
+              )}
+            </div>
+          </div>
         </div>
 
+        {/* --- GRID PACKAGES --- */}
+        {filteredPackages.length > 0 ? (
+          <div className="grid md:grid-cols-3 gap-6">
+            {filteredPackages.map((pkg) => (
+              <PackageCard key={pkg.id} pkg={pkg} />
+            ))}
+          </div>
+        ) : (
+          /* Empty Filter State */
+          <div className="bg-white rounded-2xl p-10 text-center shadow-md border border-navy/10 max-w-lg mx-auto my-8">
+            <div className="w-16 h-16 bg-gold/10 rounded-full flex items-center justify-center mx-auto mb-4 text-gold">
+              <Search size={32} />
+            </div>
+            <h3 className="font-heading text-xl font-bold text-navy">
+              Tidak Ada Paket Sesuai Filter
+            </h3>
+            <p className="text-navy/60 text-sm mt-2">
+              Cobalah untuk meriset atau melonggarkan kriteria filter (bulan, rating hotel, atau rentang biaya) Anda.
+            </p>
+            <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+              <button
+                onClick={resetFilters}
+                className="px-5 py-2.5 rounded-xl bg-navy text-white text-xs font-semibold hover:bg-navy-light transition-all"
+              >
+                Reset Semua Filter
+              </button>
+              <a
+                href="https://wa.me/6281234567890?text=Halo%20Admin%20KSA%20Tour,%20saya%20ingin%20konsultasi%20paket%20custom%20umrah"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-5 py-2.5 rounded-xl border border-gold text-gold hover:bg-gold hover:text-navy text-xs font-semibold transition-all"
+              >
+                Konsultasi Custom via WA
+              </a>
+            </div>
+          </div>
+        )}
+
+        {/* Facilities Footer Section */}
         <div className="mt-16">
           <h3 className="font-heading text-2xl font-bold text-center text-navy mb-8">
-            Fasilitas Umum Semua Paket
+            Fasilitas Standar Semua Paket KSA Tour
           </h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {FACILITIES.map(({ icon: Icon, title, desc }) => (
               <div
                 key={title}
-                className="bg-white rounded-xl p-5 text-center shadow-sm border border-navy/5"
+                className="bg-white rounded-xl p-5 text-center shadow-sm border border-navy/5 hover:border-gold/30 transition-all"
               >
                 <div className="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center mx-auto mb-3">
                   <Icon size={22} className="text-gold" />
                 </div>
-                <p className="text-sm font-semibold text-navy">{title}</p>
-                <p className="text-xs text-navy/50 mt-1">{desc}</p>
+                <p className="text-sm font-bold text-navy">{title}</p>
+                <p className="text-xs text-navy/60 mt-1">{desc}</p>
               </div>
             ))}
           </div>
@@ -158,3 +614,4 @@ export default function Packages() {
     </section>
   );
 }
+
