@@ -11,19 +11,13 @@ export default function Navbar() {
     <nav
       className="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-white/95 backdrop-blur-md border-b border-gray-200/80 shadow-xs"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
-        <a href="#beranda" className="flex items-center gap-2">
-          <div className="w-9 h-9 rounded-full flex items-center justify-center bg-gradient-to-br from-gold to-[#b8960c] shadow-xs">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2.5">
-              <path d="M12 2L15 8H9L12 2Z" />
-              <rect x="6" y="8" width="12" height="12" rx="1" />
-              <path d="M12 8V20" />
-              <path d="M6 14H18" />
-            </svg>
-          </div>
-          <span className="font-heading font-extrabold text-slate-900 text-lg tracking-wide">
-            KSA TOUR <span className="text-gold">TRAVEL</span>
-          </span>
+      <div className="w-full px-4 sm:px-8 md:px-12 flex items-center justify-between h-16">
+        <a href="#beranda" className="flex items-center">
+          <img
+            src="/images/album/logo_ksa.jpg"
+            alt="KSA Tour Travel"
+            className="h-11 sm:h-12 w-auto object-contain rounded-md"
+          />
         </a>
 
         <div className="hidden md:flex items-center gap-8">

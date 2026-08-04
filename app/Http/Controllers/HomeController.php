@@ -29,6 +29,7 @@ class HomeController extends Controller
 
         return collect(File::files($directory))
             ->filter(fn ($file) => in_array(strtolower($file->getExtension()), self::ALLOWED_EXTENSIONS))
+            ->reject(fn ($file) => str_starts_with(strtolower($file->getFilename()), 'logo_') || str_starts_with(strtolower($file->getFilename()), 'hero-'))
             ->sortBy(fn ($file) => $file->getFilename())
             ->values()
             ->map(fn ($file) => [

@@ -7,6 +7,12 @@ export default function Gallery({ photos = [] }) {
   const containerRef = useReveal();
   const [activeIndex, setActiveIndex] = useState(null);
 
+  const displayPhotos = photos.filter(
+    (p) =>
+      !p.src.toLowerCase().includes("logo_") &&
+      !p.src.toLowerCase().includes("hero-")
+  );
+
   return (
     <section id="galeri" className="py-20 bg-white">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
@@ -24,7 +30,7 @@ export default function Gallery({ photos = [] }) {
           </p>
         </div>
 
-        {photos.length === 0 ? (
+        {displayPhotos.length === 0 ? (
           <div className="max-w-lg mx-auto text-center bg-white rounded-2xl border border-navy/5 shadow-sm py-14 px-6">
             <div className="w-14 h-14 rounded-full bg-gold/10 flex items-center justify-center mx-auto mb-4">
               <Images size={26} className="text-gold" />
@@ -46,7 +52,7 @@ export default function Gallery({ photos = [] }) {
             ref={containerRef}
             className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"
           >
-            {photos.map((photo, i) => (
+            {displayPhotos.map((photo, i) => (
               <button
                 key={photo.src}
                 onClick={() => setActiveIndex(i)}
@@ -74,7 +80,7 @@ export default function Gallery({ photos = [] }) {
 
       {activeIndex !== null && (
         <Lightbox
-          photos={photos}
+          photos={displayPhotos}
           index={activeIndex}
           onClose={() => setActiveIndex(null)}
           onNavigate={setActiveIndex}

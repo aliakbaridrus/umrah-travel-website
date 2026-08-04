@@ -46,20 +46,18 @@ export default function Hero() {
       id="beranda"
       className="hero-bg min-h-[92vh] flex items-center justify-center relative overflow-hidden select-none"
     >
-      {/* Dark Vignette Overlay for Dream Tour contrast style */}
-      <div className="absolute inset-0 bg-slate-950/45 backdrop-brightness-[0.88] z-0" />
 
       {/* Top Left Watermark */}
-      <div className="absolute top-20 left-6 sm:left-12 z-20 hidden sm:flex items-center gap-2 text-white/70 text-xs tracking-widest font-semibold uppercase">
-        <div className="w-6 h-6 rounded-full border border-gold/40 flex items-center justify-center bg-gold/10 text-gold text-[10px]">
-          🕋
-        </div>
-        <span>KSA GROUP</span>
+      <div className="absolute top-20 left-6 sm:left-12 z-20 hidden sm:flex items-center gap-2 tracking-widest uppercase">
+        <span className="font-heading font-extrabold text-sm sm:text-base tracking-widest drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
+          <span className="text-white">KSA TOUR </span>
+          <span className="text-gold">TRAVEL</span>
+        </span>
       </div>
 
       {/* Top Right Watermark */}
       <div className="absolute top-20 right-6 sm:right-12 z-20 hidden sm:flex items-center gap-2 text-white/70 text-xs tracking-widest font-semibold uppercase">
-        <span>KSA TOUR • HAJJ & UMRAH</span>
+        <span>HAJJ & UMRAH SPECIALIST</span>
         <ShieldCheck size={16} className="text-gold" />
       </div>
 
@@ -83,17 +81,14 @@ export default function Hero() {
 
       {/* CENTER DREAM-TOUR-STYLE EMBLEM & LOGO CONTENT */}
       <div className="max-w-4xl mx-auto px-6 py-28 sm:py-36 relative z-10 w-full text-center flex flex-col items-center justify-center">
-        {/* Emblem Architecture Icon */}
-        <div className="anim-fade mb-5 flex flex-col items-center">
-          <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border-2 border-gold/60 bg-slate-900/60 backdrop-blur-md flex items-center justify-center p-3 shadow-2xl shadow-gold/20">
-            <svg viewBox="0 0 100 100" className="w-full h-full text-gold stroke-gold" fill="none">
-              <path d="M50 10 L85 30 L85 70 L50 90 L15 70 L15 30 Z" strokeWidth="2.5" />
-              <rect x="35" y="35" width="30" height="30" strokeWidth="2.5" />
-              <path d="M50 20 L50 35" strokeWidth="2" />
-              <path d="M35 50 L65 50" strokeWidth="1.5" opacity="0.6" />
-              <circle cx="50" cy="50" r="6" fill="#d4af37" />
-            </svg>
-          </div>
+
+        {/* logo_mini.jpg image without extra box or glow */}
+        <div className="anim-fade mb-4 flex flex-col items-center">
+          <img
+            src="/images/album/logo_mini.jpg"
+            alt="Logo Mini KSA Tour"
+            className="h-16 sm:h-20 md:h-24 w-auto object-contain mix-blend-screen"
+          />
         </div>
 
         {/* Center Main Title Block (Dream Hajj style) */}

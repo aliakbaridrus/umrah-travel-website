@@ -43,23 +43,12 @@ export default function About() {
             </div>
           </div>
 
-          <div className="flex justify-center">
-            <div className="relative w-72 h-72 rounded-2xl overflow-hidden bg-gradient-to-br from-amber-50 to-gold/10 border border-gold/30 flex items-center justify-center shadow-sm">
-              <div className="absolute inset-0 flex items-center justify-center">
-                <svg viewBox="0 0 200 200" width="200" height="200">
-                  <circle cx="100" cy="100" r="80" fill="none" stroke="#d4af37" strokeWidth="0.5" opacity="0.3" />
-                  <circle cx="100" cy="100" r="60" fill="none" stroke="#d4af37" strokeWidth="0.5" opacity="0.2" />
-                  <rect x="75" y="75" width="50" height="50" fill="#d4af37" opacity="0.15" rx="2" />
-                  <rect x="75" y="75" width="50" height="50" fill="none" stroke="#d4af37" strokeWidth="1.5" rx="2" />
-                  <line x1="75" y1="90" x2="125" y2="90" stroke="#d4af37" strokeWidth="0.8" opacity="0.6" />
-                  <text x="100" y="108" textAnchor="middle" fontFamily="'Playfair Display',serif" fontSize="11" fill="#d4af37" opacity="0.9" fontWeight="bold">
-                    KSA
-                  </text>
-                  <circle cx="100" cy="100" r="40" fill="none" stroke="#d4af37" strokeWidth="0.3" strokeDasharray="4 4" opacity="0.4" />
-                  <circle cx="100" cy="100" r="50" fill="none" stroke="#d4af37" strokeWidth="0.3" strokeDasharray="4 4" opacity="0.3" />
-                </svg>
-              </div>
-            </div>
+          <div className="flex justify-center items-center">
+            <img
+              src="/images/album/logo_ksa.jpg"
+              alt="Logo Resmi KSA Tour Travel"
+              className="w-full max-w-xs sm:max-w-sm md:max-w-md h-auto object-contain hover:scale-105 transition-transform duration-300"
+            />
           </div>
         </div>
       </div>
