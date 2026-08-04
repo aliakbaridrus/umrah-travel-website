@@ -8,7 +8,7 @@ export default function Gallery({ photos = [] }) {
   const [activeIndex, setActiveIndex] = useState(null);
 
   return (
-    <section id="galeri" className="py-20 bg-cream">
+    <section id="galeri" className="py-20 bg-white">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-14">
           <span className="text-gold text-xs font-semibold tracking-widest uppercase">

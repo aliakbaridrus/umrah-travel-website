@@ -9,20 +9,20 @@ export default function Navbar() {
 
   return (
     <nav
-      className="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-navy/95 backdrop-blur-md"
+      className="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-white/95 backdrop-blur-md border-b border-gray-200/80 shadow-xs"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
         <a href="#beranda" className="flex items-center gap-2">
-          <div className="w-9 h-9 rounded-full flex items-center justify-center bg-gradient-to-br from-gold to-[#b8960c]">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0c1a2e" strokeWidth="2.5">
+          <div className="w-9 h-9 rounded-full flex items-center justify-center bg-gradient-to-br from-gold to-[#b8960c] shadow-xs">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2.5">
               <path d="M12 2L15 8H9L12 2Z" />
               <rect x="6" y="8" width="12" height="12" rx="1" />
               <path d="M12 8V20" />
               <path d="M6 14H18" />
             </svg>
           </div>
-          <span className="font-heading font-bold text-gold text-lg tracking-wide">
-            KSA Tour Travel
+          <span className="font-heading font-extrabold text-slate-900 text-lg tracking-wide">
+            KSA TOUR <span className="text-gold">TRAVEL</span>
           </span>
         </a>
 
@@ -31,8 +31,8 @@ export default function Navbar() {
             <a
               key={link.id}
               href={`#${link.id}`}
-              className={`text-sm font-medium transition-colors ${
-                active === link.id ? "text-gold" : "text-white/90 hover:text-gold"
+              className={`text-sm font-semibold transition-colors ${
+                active === link.id ? "text-gold font-bold" : "text-slate-700 hover:text-gold"
               }`}
             >
               {link.label}
@@ -42,7 +42,7 @@ export default function Navbar() {
 
         <button
           onClick={() => setOpen((v) => !v)}
-          className="md:hidden text-gold"
+          className="md:hidden text-slate-800 hover:text-gold p-1"
           aria-label="Toggle menu"
         >
           {open ? <X size={24} /> : <Menu size={24} />}
@@ -50,13 +50,15 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <div className="flex flex-col md:hidden bg-navy-light border-t border-gold/10">
+        <div className="flex flex-col md:hidden bg-white border-t border-gray-100 shadow-lg">
           {NAV_LINKS.map((link) => (
             <a
               key={link.id}
               href={`#${link.id}`}
               onClick={() => setOpen(false)}
-              className="px-6 py-3 text-white/90 hover:text-gold hover:bg-white/5 text-sm font-medium"
+              className={`px-6 py-3 text-sm font-medium border-b border-gray-50 ${
+                active === link.id ? "text-gold font-bold bg-amber-50/50" : "text-slate-700 hover:text-gold hover:bg-slate-50"
+              }`}
             >
               {link.label}
             </a>

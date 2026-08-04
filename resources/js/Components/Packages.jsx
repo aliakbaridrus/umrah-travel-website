@@ -220,11 +220,11 @@ function PackageCard({ pkg }) {
   return (
     <div
       className={`card-hover bg-white rounded-2xl overflow-hidden relative flex flex-col justify-between ${
-        pkg.popular ? "shadow-xl border-2 border-gold" : "shadow-md border border-navy/10"
+        pkg.popular ? "shadow-xl border-2 border-gold" : "shadow-md border border-gray-200"
       }`}
     >
       {pkg.popular && (
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 bg-gold text-navy text-[10px] font-bold px-4 py-1 rounded-b-lg uppercase tracking-widest z-10 shadow-sm">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 bg-gold text-slate-950 text-[10px] font-extrabold px-4 py-1 rounded-b-lg uppercase tracking-widest z-10 shadow-xs">
           {pkg.badge}
         </div>
       )}
@@ -233,41 +233,47 @@ function PackageCard({ pkg }) {
         <div
           className={`p-6 text-center relative ${
             pkg.popular
-              ? "bg-gradient-to-br from-navy via-navy-light to-navy"
-              : "bg-navy"
+              ? "bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white"
+              : "bg-slate-50 border-b border-gray-200 text-slate-900"
           }`}
         >
           <div className="flex items-center justify-between gap-2 mb-2">
-            <span className="pkg-badge text-[11px] font-semibold px-3 py-1 rounded-full uppercase tracking-wider">
+            <span className={`text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider ${
+              pkg.popular ? "bg-gold/20 text-gold border border-gold/30" : "bg-slate-200/80 text-slate-800"
+            }`}>
               {pkg.days}
             </span>
-            <div className="bg-white/10 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/10">
+            <div className={`px-2.5 py-1 rounded-full border ${
+              pkg.popular ? "bg-white/10 border-white/10" : "bg-white border-gray-200 shadow-2xs"
+            }`}>
               <StarRating count={pkg.hotelStar} />
             </div>
           </div>
 
-          <h3 className="font-heading text-2xl font-bold text-white mt-2">{pkg.tier}</h3>
-          <p className="text-gold-light/90 text-xs mt-1 font-medium">{pkg.tagline}</p>
+          <h3 className={`font-heading text-2xl font-extrabold mt-2 ${pkg.popular ? "text-white" : "text-slate-900"}`}>{pkg.tier}</h3>
+          <p className={`text-xs mt-1 font-medium ${pkg.popular ? "text-gold-light/90" : "text-slate-600"}`}>{pkg.tagline}</p>
 
-          <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-center gap-1.5 text-white/70 text-xs">
+          <div className={`mt-4 pt-3 flex items-center justify-center gap-1.5 text-xs ${
+            pkg.popular ? "border-t border-white/10 text-white/80" : "border-t border-gray-200 text-slate-600"
+          }`}>
             <Calendar size={13} className="text-gold" />
             <span>{pkg.month}</span>
           </div>
         </div>
 
         <div className="p-6">
-          <div className="text-center mb-5 pb-4 border-b border-navy/5">
+          <div className="text-center mb-5 pb-4 border-b border-gray-100">
             <span className="font-heading text-3xl font-extrabold text-dark-green tracking-tight">
               {pkg.price}
             </span>
-            <span className="text-navy/40 text-xs ml-1 font-medium">/ jemaah</span>
-            <p className="text-[11px] text-navy/50 mt-1 flex items-center justify-center gap-1">
+            <span className="text-slate-500 text-xs ml-1 font-medium">/ jemaah</span>
+            <p className="text-[11px] text-slate-600 mt-1 flex items-center justify-center gap-1">
               <Building size={12} className="text-gold" />
               {pkg.hotelName}
             </p>
           </div>
 
-          <ul className="space-y-2.5 text-xs sm:text-sm text-navy/80">
+          <ul className="space-y-2.5 text-xs sm:text-sm text-slate-700">
             {pkg.features.map((feature) => (
               <li key={feature} className="flex items-start gap-2">
                 <CheckCircle size={16} className="text-gold flex-shrink-0 mt-0.5" />
@@ -283,10 +289,10 @@ function PackageCard({ pkg }) {
           href={`https://wa.me/6281234567890?text=${waText}`}
           target="_blank"
           rel="noopener noreferrer"
-          className={`block text-center py-3 rounded-xl font-semibold text-sm transition-all shadow-sm ${
+          className={`block text-center py-3 rounded-xl font-bold text-sm transition-all shadow-xs ${
             pkg.popular
-              ? "text-navy hover:scale-[1.02] bg-gradient-to-r from-gold via-gold-light to-gold shadow-gold/20"
-              : "border-2 border-gold text-navy hover:bg-gold hover:text-navy"
+              ? "text-slate-950 hover:scale-[1.02] bg-gradient-to-r from-gold via-gold-light to-gold shadow-gold/20"
+              : "border-2 border-gold text-slate-900 hover:bg-gold hover:text-slate-950"
           }`}
         >
           Daftar via WhatsApp
@@ -392,35 +398,35 @@ export default function Packages() {
             <Sparkles size={13} />
             Pilihan Paket Terlengkap
           </span>
-          <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-navy">
+          <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900">
             Temukan Paket Umrah Sesuai Keinginan
           </h2>
           <div className="w-16 h-1 bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mt-4 rounded-full" />
-          <p className="text-navy/70 mt-3 max-w-xl mx-auto text-sm sm:text-base leading-relaxed">
+          <p className="text-slate-600 mt-3 max-w-xl mx-auto text-sm sm:text-base leading-relaxed">
             Gunakan bar filter & pencarian di bawah ini untuk menyaring jadwal keberangkatan, kelas hotel, serta budget yang Anda rencanakan.
           </p>
         </div>
 
         {/* --- BAR PENCARIAN & FILTER INTERAKTIF --- */}
-        <div className="bg-white rounded-2xl shadow-xl border border-navy/10 p-5 sm:p-6 mb-10 backdrop-blur-lg">
+        <div className="bg-white rounded-2xl shadow-lg border border-gray-200/80 p-5 sm:p-6 mb-10 backdrop-blur-lg">
           {/* Top Search Input Row */}
           <div className="flex flex-col md:flex-row gap-3 mb-5">
             <div className="relative flex-1">
               <Search
                 size={18}
-                className="absolute left-4 top-1/2 -translate-y-1/2 text-navy/40"
+                className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
               />
               <input
                 type="text"
                 placeholder="Cari nama paket, hotel, maskapai (misal: Saudia, Bintang 5, Turkey)..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-11 pr-4 py-3 rounded-xl border border-navy/15 text-sm text-navy placeholder:text-navy/40 focus:outline-none focus:border-gold transition-all"
+                className="w-full pl-11 pr-4 py-3 rounded-xl border border-gray-200 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-gold transition-all"
               />
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-navy/40 hover:text-navy bg-navy/5 px-2 py-1 rounded-md"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-500 hover:text-slate-900 bg-slate-100 px-2 py-1 rounded-md"
                 >
                   Hapus
                 </button>
@@ -429,12 +435,12 @@ export default function Packages() {
 
             {/* Sort Dropdown */}
             <div className="relative min-w-[200px]">
-              <div className="flex items-center gap-2 border border-navy/15 rounded-xl px-3.5 py-3 bg-cream/30 text-xs font-semibold text-navy">
+              <div className="flex items-center gap-2 border border-gray-200 rounded-xl px-3.5 py-3 bg-slate-50 text-xs font-semibold text-slate-800">
                 <ArrowUpDown size={15} className="text-gold flex-shrink-0" />
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
-                  className="w-full bg-transparent border-none focus:outline-none text-navy cursor-pointer font-medium"
+                  className="w-full bg-transparent border-none focus:outline-none text-slate-800 cursor-pointer font-medium"
                 >
                   <option value="default">Urutkan: Standard</option>
                   <option value="price-low">Harga: Termurah ➔ Termahal</option>
@@ -446,17 +452,17 @@ export default function Packages() {
           </div>
 
           {/* Detailed Filters Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-navy/10">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-gray-100">
             {/* Filter 1: Bulan Keberangkatan */}
             <div>
-              <label className="block text-xs font-bold text-navy uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
                 <Calendar size={14} className="text-gold" />
                 Bulan Keberangkatan
               </label>
               <select
                 value={selectedMonth}
                 onChange={(e) => setSelectedMonth(e.target.value)}
-                className="w-full py-2.5 px-3 rounded-xl border border-navy/15 text-xs text-navy font-medium bg-white focus:outline-none focus:border-gold"
+                className="w-full py-2.5 px-3 rounded-xl border border-gray-200 text-xs text-slate-800 font-medium bg-white focus:outline-none focus:border-gold shadow-xs"
               >
                 {MONTH_OPTIONS.map((m) => (
                   <option key={m} value={m}>
@@ -468,14 +474,14 @@ export default function Packages() {
 
             {/* Filter 2: Kelas Hotel */}
             <div>
-              <label className="block text-xs font-bold text-navy uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
                 <Building size={14} className="text-gold" />
                 Kelas Hotel
               </label>
               <select
                 value={selectedStar}
                 onChange={(e) => setSelectedStar(Number(e.target.value))}
-                className="w-full py-2.5 px-3 rounded-xl border border-navy/15 text-xs text-navy font-medium bg-white focus:outline-none focus:border-gold"
+                className="w-full py-2.5 px-3 rounded-xl border border-gray-200 text-xs text-slate-800 font-medium bg-white focus:outline-none focus:border-gold shadow-xs"
               >
                 {STAR_OPTIONS.map((star) => (
                   <option key={star.value} value={star.value}>
@@ -487,14 +493,14 @@ export default function Packages() {
 
             {/* Filter 3: Estimasi Biaya */}
             <div>
-              <label className="block text-xs font-bold text-navy uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
                 <SlidersHorizontal size={14} className="text-gold" />
                 Rentang Biaya
               </label>
               <select
                 value={selectedPriceRangeIndex}
                 onChange={(e) => setSelectedPriceRangeIndex(Number(e.target.value))}
-                className="w-full py-2.5 px-3 rounded-xl border border-navy/15 text-xs text-navy font-medium bg-white focus:outline-none focus:border-gold"
+                className="w-full py-2.5 px-3 rounded-xl border border-gray-200 text-xs text-slate-800 font-medium bg-white focus:outline-none focus:border-gold shadow-xs"
               >
                 {PRICE_RANGES.map((range, index) => (
                   <option key={range.label} value={index}>
@@ -506,9 +512,9 @@ export default function Packages() {
           </div>
 
           {/* Preset Filter Tags */}
-          <div className="mt-4 pt-4 border-t border-navy/5 flex items-center justify-between flex-wrap gap-2">
+          <div className="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between flex-wrap gap-2">
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-xs font-bold text-navy/60 mr-1 flex items-center gap-1">
+              <span className="text-xs font-bold text-slate-600 mr-1 flex items-center gap-1">
                 <Tag size={12} className="text-gold" /> Quick Tag:
               </span>
               {PRESET_TAGS.map((tag) => {
@@ -517,10 +523,10 @@ export default function Packages() {
                   <button
                     key={tag.filterKey}
                     onClick={() => handleTagClick(tag.filterKey)}
-                    className={`px-3 py-1 rounded-full text-xs font-semibold transition-all ${
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
                       isActive
-                        ? "bg-navy text-gold shadow-sm"
-                        : "bg-cream text-navy/70 hover:bg-navy/10"
+                        ? "bg-slate-900 text-gold shadow-xs ring-1 ring-gold/40"
+                        : "bg-slate-100 text-slate-700 hover:bg-gold/15 hover:text-slate-900 border border-slate-200/80"
                     }`}
                   >
                     {tag.label}
@@ -531,8 +537,8 @@ export default function Packages() {
 
             {/* Status & Reset Button */}
             <div className="flex items-center gap-3 ml-auto text-xs">
-              <span className="text-navy/60 font-medium">
-                Menampilkan <strong className="text-navy">{filteredPackages.length}</strong> dari {PACKAGES.length} paket
+              <span className="text-slate-600 font-medium">
+                Menampilkan <strong className="text-slate-900">{filteredPackages.length}</strong> dari {PACKAGES.length} paket
               </span>
               {(searchQuery ||
                 selectedMonth !== "Semua Bulan" ||
@@ -561,20 +567,20 @@ export default function Packages() {
           </div>
         ) : (
           /* Empty Filter State */
-          <div className="bg-white rounded-2xl p-10 text-center shadow-md border border-navy/10 max-w-lg mx-auto my-8">
+          <div className="bg-white rounded-2xl p-10 text-center shadow-md border border-gray-200 max-w-lg mx-auto my-8">
             <div className="w-16 h-16 bg-gold/10 rounded-full flex items-center justify-center mx-auto mb-4 text-gold">
               <Search size={32} />
             </div>
-            <h3 className="font-heading text-xl font-bold text-navy">
+            <h3 className="font-heading text-xl font-bold text-slate-900">
               Tidak Ada Paket Sesuai Filter
             </h3>
-            <p className="text-navy/60 text-sm mt-2">
+            <p className="text-slate-600 text-sm mt-2">
               Cobalah untuk meriset atau melonggarkan kriteria filter (bulan, rating hotel, atau rentang biaya) Anda.
             </p>
             <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
               <button
                 onClick={resetFilters}
-                className="px-5 py-2.5 rounded-xl bg-navy text-white text-xs font-semibold hover:bg-navy-light transition-all"
+                className="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition-all"
               >
                 Reset Semua Filter
               </button>
@@ -582,7 +588,7 @@ export default function Packages() {
                 href="https://wa.me/6281234567890?text=Halo%20Admin%20KSA%20Tour,%20saya%20ingin%20konsultasi%20paket%20custom%20umrah"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-5 py-2.5 rounded-xl border border-gold text-gold hover:bg-gold hover:text-navy text-xs font-semibold transition-all"
+                className="px-5 py-2.5 rounded-xl border border-gold text-slate-900 hover:bg-gold hover:text-slate-950 text-xs font-semibold transition-all"
               >
                 Konsultasi Custom via WA
               </a>
@@ -592,20 +598,20 @@ export default function Packages() {
 
         {/* Facilities Footer Section */}
         <div className="mt-16">
-          <h3 className="font-heading text-2xl font-bold text-center text-navy mb-8">
+          <h3 className="font-heading text-2xl font-bold text-center text-slate-900 mb-8">
             Fasilitas Standar Semua Paket KSA Tour
           </h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {FACILITIES.map(({ icon: Icon, title, desc }) => (
               <div
                 key={title}
-                className="bg-white rounded-xl p-5 text-center shadow-sm border border-navy/5 hover:border-gold/30 transition-all"
+                className="bg-white rounded-xl p-5 text-center shadow-xs border border-gray-200 hover:border-gold/40 transition-all"
               >
                 <div className="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center mx-auto mb-3">
                   <Icon size={22} className="text-gold" />
                 </div>
-                <p className="text-sm font-bold text-navy">{title}</p>
-                <p className="text-xs text-navy/60 mt-1">{desc}</p>
+                <p className="text-sm font-bold text-slate-900">{title}</p>
+                <p className="text-xs text-slate-600 mt-1">{desc}</p>
               </div>
             ))}
           </div>
