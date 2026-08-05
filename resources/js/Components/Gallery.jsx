@@ -54,23 +54,42 @@ export default function Gallery({ photos = [] }) {
           >
             {displayPhotos.map((photo, i) => (
               <button
-                key={photo.src}
+                key={photo.src + i}
                 onClick={() => setActiveIndex(i)}
-                className={`reveal group relative aspect-square rounded-xl overflow-hidden shadow-sm border border-navy/5 ${
+                className={`reveal group relative aspect-square rounded-xl overflow-hidden shadow-sm border border-navy/5 text-left ${
                   i % 5 === 0 ? "sm:col-span-2 sm:row-span-2 aspect-square sm:aspect-auto" : ""
                 }`}
               >
                 <img
                   src={photo.src}
-                  alt={photo.alt}
+                  alt={photo.alt || photo.title}
                   loading="lazy"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                 />
-                <div className="absolute inset-0 bg-navy/0 group-hover:bg-navy/40 transition-colors flex items-center justify-center">
-                  <Expand
-                    size={22}
-                    className="text-white opacity-0 group-hover:opacity-100 transition-opacity"
-                  />
+                
+                {/* Departure Date Badge */}
+                {photo.departureDate && (
+                  <span className="absolute top-2.5 left-2.5 bg-slate-950/80 backdrop-blur-md border border-gold/40 text-gold text-[10px] sm:text-xs font-bold px-2.5 py-1 rounded-lg z-10 shadow-xs">
+                    📅 {photo.departureDate}
+                  </span>
+                )}
+
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-4 flex flex-col justify-end">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-white font-extrabold text-xs sm:text-sm leading-snug line-clamp-1">
+                        {photo.title || photo.alt}
+                      </p>
+                      {photo.description && (
+                        <p className="text-slate-300 text-[11px] mt-0.5 line-clamp-2 font-medium">
+                          {photo.description}
+                        </p>
+                      )}
+                    </div>
+                    <div className="w-8 h-8 rounded-full bg-gold/20 border border-gold/40 flex items-center justify-center text-gold shrink-0 ml-2">
+                      <Expand size={16} />
+                    </div>
+                  </div>
                 </div>
               </button>
             ))}

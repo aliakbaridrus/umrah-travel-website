@@ -302,7 +302,9 @@ function PackageCard({ pkg }) {
   );
 }
 
-export default function Packages() {
+export default function Packages({ dbPackages = [] }) {
+  const allPackages = dbPackages.length > 0 ? dbPackages : PACKAGES;
+
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedMonth, setSelectedMonth] = useState("Semua Bulan");
   const [selectedStar, setSelectedStar] = useState(0);
@@ -343,23 +345,24 @@ export default function Packages() {
 
   // Filter & Sort Logic
   const filteredPackages = useMemo(() => {
-    return PACKAGES.filter((pkg) => {
+    return allPackages.filter((pkg) => {
       // 1. Search Query
       if (searchQuery.trim() !== "") {
         const query = searchQuery.toLowerCase();
         const matchesQuery =
           pkg.tier.toLowerCase().includes(query) ||
-          pkg.tagline.toLowerCase().includes(query) ||
+          (pkg.tagline && pkg.tagline.toLowerCase().includes(query)) ||
           pkg.hotelName.toLowerCase().includes(query) ||
           pkg.airline.toLowerCase().includes(query) ||
-          pkg.features.some((f) => f.toLowerCase().includes(query));
+          (pkg.features && pkg.features.some((f) => f.toLowerCase().includes(query)));
 
         if (!matchesQuery) return false;
       }
 
       // 2. Month Filter
       if (selectedMonth !== "Semua Bulan") {
-        if (!pkg.monthsAvailable.includes(selectedMonth)) return false;
+        const avail = pkg.monthsAvailable || [pkg.month];
+        if (!avail.includes(selectedMonth) && pkg.month !== selectedMonth) return false;
       }
 
       // 3. Hotel Star Filter
