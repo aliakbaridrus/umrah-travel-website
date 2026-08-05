@@ -1,38 +1,59 @@
 # KSA Tour Travel
 
-Website company profile untuk biro perjalanan Umrah, dibangun dengan
-**Laravel 12** (backend) + **Inertia.js + React** (frontend) + **Tailwind CSS v4**.
+Website company profile & Biro Perjalanan Ibadah Umrah Resmi KSA Tour Travel, dibangun dengan **Laravel 12** + **Inertia.js + React** + **Tailwind CSS v4** + **SQLite/PostgreSQL**.
 
-## Struktur Proyek
+---
+
+## 🛠️ Dashboard Admin & Manajemen Konten
+
+Akses Dashboard Admin melalui link berikut:
+- **Link Login Admin:** `http://localhost:8000/admin/login`
+- **Email Admin:** `admin@ksatour.id`
+- **Password Default:** `admin123`
+- **Dashboard Admin:** `http://localhost:8000/admin`
+
+### Fitur Admin Panel:
+1. **Manajemen Paket Harga:** Tambah, edit, & hapus paket harga umrah/haji.
+2. **Manajemen Galeri & Keberangkatan:** Upload foto dokumentasi jamaah lengkap dengan tanggal keberangkatan & deskripsi rombongan.
+
+---
+
+## 🚀 Struktur Proyek
 
 ```
-app/Http/Controllers/HomeController.php   # Menyiapkan data halaman (termasuk daftar foto galeri)
-routes/web.php                            # Satu route: "/"
-resources/views/app.blade.php             # Root HTML (dimuat sekali oleh Inertia)
-resources/css/app.css                     # Tema Tailwind (warna, font) + animasi kustom
+app/Http/Controllers/
+  HomeController.php             # Menyiapkan data publik (Paket & Galeri)
+  Admin/
+    AuthController.php           # Autentikasi Admin Login / Logout
+    DashboardController.php      # Halaman utama Admin Dashboard
+    PackageController.php        # CRUD Paket Harga
+    GalleryController.php        # CRUD Foto Galeri & Keterangan Keberangkatan
+routes/web.php                   # Route publik & route terproteksi /admin
+resources/css/app.css            # Tema Tailwind (warna, font) + animasi kustom
 resources/js/
-  app.jsx                                 # Entry point Inertia + React
-  Pages/Home.jsx                          # Menyusun seluruh section halaman utama
-  Components/                             # Navbar, Hero, Stats, Packages, Gallery, About, Contact, Footer
-  hooks/                                  # useActiveSection (nav aktif saat scroll), useReveal (animasi muncul)
-public/images/album/                      # Taruh foto di sini untuk galeri (lihat di bawah)
+  app.jsx                        # Entry point Inertia + React
+  Pages/
+    Home.jsx                     # Section halaman utama
+    Admin/Login.jsx              # Form Login Admin Panel
+    Admin/Dashboard.jsx          # Interactive Dashboard Admin
+  Components/                    # Navbar, Hero, Stats, Packages, Gallery, About, Contact, Footer
 ```
 
-## Menjalankan di Lokal
+---
 
-Butuh PHP 8.2+, Composer, dan Node.js 18+.
+## 💻 Menjalankan di Lokal
+
+Persyaratan: PHP 8.2+, Composer, dan Node.js 18+.
 
 ```bash
 composer install
 npm install
-cp .env.example .env   # jika belum ada .env
-php artisan key:generate
-
-npm run dev             # jalankan Vite (auto-reload saat edit React/CSS)
-php artisan serve       # di terminal terpisah, jalankan server Laravel
+php artisan migrate:fresh --seed
+npm run dev             # Terminal 1: Vite dev server
+php artisan serve       # Terminal 2: Laravel server
 ```
 
-Buka `http://127.0.0.1:8000`.
+Buka `http://127.0.0.1:8000` untuk website publik, dan `http://127.0.0.1:8000/admin/login` untuk Admin Panel.
 
 Untuk build produksi:
 
@@ -40,25 +61,8 @@ Untuk build produksi:
 npm run build
 ```
 
-## Menambahkan Foto ke Galeri
+---
 
-Bagian **Galeri** di halaman utama otomatis menampilkan semua foto yang ada
-di folder:
+## 📄 Lisensi
 
-```
-public/images/album/
-```
-
-Cukup taruh file `.jpg`, `.jpeg`, `.png`, `.webp`, atau `.gif` di folder
-tersebut, lalu refresh halaman — tidak perlu edit kode atau database. Foto
-bisa diklik untuk dilihat dalam ukuran penuh (lightbox) dengan navigasi
-sebelumnya/berikutnya.
-
-## Catatan
-
-- Session/cache/queue memakai driver `file`/`sync` (bukan database) karena
-  proyek ini tidak memerlukan data tersimpan — cukup untuk company profile
-  tanpa backend admin.
-- Semua konten (paket, kontak, dsb.) ada di masing-masing komponen React di
-  `resources/js/Components/`, tinggal diedit langsung untuk mengubah teks,
-  harga, atau menambah paket baru.
+© KSA Tour Travel. Semua Hak Dilindungi.
