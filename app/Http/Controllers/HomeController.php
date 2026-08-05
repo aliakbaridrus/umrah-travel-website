@@ -2,40 +2,51 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Support\Facades\File;
+use App\Models\Package;
+use App\Models\Gallery;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class HomeController extends Controller
 {
-    private const ALBUM_PATH = 'images/album';
-
-    private const ALLOWED_EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
-
     public function index(): Response
     {
+        $dbPackages = Package::orderBy('price_num', 'asc')->get();
+        $dbGalleries = Gallery::orderBy('id', 'desc')->get();
+
+        $formattedPackages = $dbPackages->map(function ($pkg) {
+            return [
+                'id' => (string) $pkg->id,
+                'tier' => $pkg->tier,
+                'days' => $pkg->days,
+                'tagline' => $pkg->tagline ?? '',
+                'priceNum' => (int) $pkg->price_num,
+                'price' => $pkg->price,
+                'hotelStar' => (int) $pkg->hotel_star,
+                'hotelName' => $pkg->hotel_name,
+                'airline' => $pkg->airline,
+                'month' => $pkg->month,
+                'monthsAvailable' => [$pkg->month],
+                'popular' => (bool) $pkg->popular,
+                'badge' => $pkg->badge ?? '',
+                'features' => $pkg->features ?? [],
+            ];
+        })->toArray();
+
+        $formattedPhotos = $dbGalleries->map(function ($gal) {
+            return [
+                'id' => $gal->id,
+                'src' => $gal->image_path,
+                'alt' => $gal->title,
+                'title' => $gal->title,
+                'departureDate' => $gal->departure_date ?? '',
+                'description' => $gal->description ?? '',
+            ];
+        })->toArray();
+
         return Inertia::render('Home', [
-            'photos' => $this->albumPhotos(),
+            'dbPackages' => $formattedPackages,
+            'photos' => $formattedPhotos,
         ]);
-    }
-
-    private function albumPhotos(): array
-    {
-        $directory = public_path(self::ALBUM_PATH);
-
-        if (! File::isDirectory($directory)) {
-            return [];
-        }
-
-        return collect(File::files($directory))
-            ->filter(fn ($file) => in_array(strtolower($file->getExtension()), self::ALLOWED_EXTENSIONS))
-            ->reject(fn ($file) => str_starts_with(strtolower($file->getFilename()), 'logo_') || str_starts_with(strtolower($file->getFilename()), 'hero-'))
-            ->sortBy(fn ($file) => $file->getFilename())
-            ->values()
-            ->map(fn ($file) => [
-                'src' => asset(self::ALBUM_PATH.'/'.rawurlencode($file->getFilename())),
-                'alt' => pathinfo($file->getFilename(), PATHINFO_FILENAME),
-            ])
-            ->all();
     }
 }
