@@ -5,8 +5,10 @@ import Stats from "../Components/Stats";
 import Packages from "../Components/Packages";
 import Gallery from "../Components/Gallery";
 import About from "../Components/About";
+import FAQ from "../Components/FAQ";
 import Contact from "../Components/Contact";
 import Footer from "../Components/Footer";
+import FloatingWhatsApp from "../Components/FloatingWhatsApp";
 
 export default function Home({ dbPackages = [], photos = [] }) {
   return (
@@ -18,8 +20,10 @@ export default function Home({ dbPackages = [], photos = [] }) {
       <Packages dbPackages={dbPackages} />
       <Gallery photos={photos} />
       <About />
+      <FAQ />
       <Contact />
       <Footer />
+      <FloatingWhatsApp />
     </>
   );
 }
