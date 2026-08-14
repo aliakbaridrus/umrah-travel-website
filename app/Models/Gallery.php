@@ -14,5 +14,10 @@ class Gallery extends Model
         'departure_date',
         'description',
         'image_path',
+        'images',
+    ];
+
+    protected $casts = [
+        'images' => 'array',
     ];
 }

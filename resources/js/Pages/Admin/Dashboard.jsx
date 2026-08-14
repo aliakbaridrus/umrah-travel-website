@@ -403,6 +403,11 @@ export default function Dashboard({ packages = [], galleries = [] }) {
                             alt={gal.title}
                             className="w-full h-full object-cover"
                           />
+                          {gal.images && gal.images.length > 1 && (
+                            <span className="absolute top-2 right-2 bg-slate-950/90 backdrop-blur-md border border-gold/40 text-gold text-[10px] font-bold px-2 py-0.5 rounded-md shadow-xs">
+                              📸 {gal.images.length} Foto
+                            </span>
+                          )}
                           {gal.departure_date && (
                             <span className="absolute bottom-2 left-2 bg-slate-950/80 backdrop-blur-md border border-gold/40 text-gold text-[11px] font-bold px-2.5 py-1 rounded-lg flex items-center gap-1.5">
                               <Calendar size={12} /> {gal.departure_date}
@@ -677,15 +682,26 @@ export default function Dashboard({ packages = [], galleries = [] }) {
 
                 <div>
                   <label className="block font-bold text-slate-300 mb-1">
-                    {editingGal ? "Ganti Foto (Kosongkan jika tidak diubah)" : "Upload File Foto Dokumentasi"}
+                    {editingGal
+                      ? "Tambah / Ganti Foto Dokumentasi (Bisa pilih banyak foto)"
+                      : "Upload File Foto Dokumentasi (Bisa pilih banyak foto sekaligus)"}
                   </label>
                   <input
                     type="file"
+                    multiple
                     accept="image/*"
-                    onChange={(e) => galForm.setData("image", e.target.files[0])}
+                    onChange={(e) => {
+                      const files = Array.from(e.target.files);
+                      galForm.setData("images", files);
+                    }}
                     required={!editingGal}
-                    className="w-full text-slate-300 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-gold file:text-slate-950 hover:file:brightness-110 cursor-pointer"
+                    className="w-full text-slate-300 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-gold file:text-slate-950 hover:file:brightness-110 cursor-pointer bg-slate-950 border border-slate-700 rounded-xl p-2"
                   />
+                  {galForm.data.images && galForm.data.images.length > 0 && (
+                    <p className="text-gold text-[11px] font-bold mt-1.5 flex items-center gap-1">
+                      ✓ {galForm.data.images.length} file foto siap di-upload
+                    </p>
+                  )}
                 </div>
 
                 <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-800">

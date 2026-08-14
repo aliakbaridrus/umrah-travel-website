@@ -34,9 +34,12 @@ class HomeController extends Controller
         })->toArray();
 
         $formattedPhotos = $dbGalleries->map(function ($gal) {
+            $imgs = is_array($gal->images) && count($gal->images) > 0 ? $gal->images : [$gal->image_path];
             return [
                 'id' => $gal->id,
                 'src' => $gal->image_path,
+                'images' => $imgs,
+                'totalImages' => count($imgs),
                 'alt' => $gal->title,
                 'title' => $gal->title,
                 'departureDate' => $gal->departure_date ?? '',

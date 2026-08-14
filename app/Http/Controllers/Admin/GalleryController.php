@@ -15,30 +15,44 @@ class GalleryController extends Controller
             'title' => ['required', 'string', 'max:255'],
             'departure_date' => ['nullable', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
-            'image' => ['required', 'image', 'mimes:jpeg,png,jpg,webp', 'max:10240'],
+            'images' => ['nullable', 'array'],
+            'images.*' => ['image', 'mimes:jpeg,png,jpg,webp', 'max:10240'],
+            'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:10240'],
         ]);
 
-        if ($request->hasFile('image')) {
+        $uploadedPaths = [];
+        $targetDir = public_path('images/album');
+        if (!File::isDirectory($targetDir)) {
+            File::makeDirectory($targetDir, 0755, true);
+        }
+
+        // Handle multiple files
+        if ($request->hasFile('images')) {
+            foreach ($request->file('images') as $file) {
+                $filename = time() . '_' . uniqid() . '_' . preg_replace('/[^a-zA-Z0-9._-]/', '', $file->getClientOriginalName());
+                $file->move($targetDir, $filename);
+                $uploadedPaths[] = '/images/album/' . $filename;
+            }
+        } elseif ($request->hasFile('image')) {
             $file = $request->file('image');
             $filename = time() . '_' . preg_replace('/[^a-zA-Z0-9._-]/', '', $file->getClientOriginalName());
-            
-            $targetDir = public_path('images/album');
-            if (!File::isDirectory($targetDir)) {
-                File::makeDirectory($targetDir, 0755, true);
-            }
-
             $file->move($targetDir, $filename);
-            $validated['image_path'] = '/images/album/' . $filename;
+            $uploadedPaths[] = '/images/album/' . $filename;
+        }
+
+        if (empty($uploadedPaths)) {
+            return back()->withErrors(['images' => 'Minimal pilih 1 file foto untuk diupload.']);
         }
 
         Gallery::create([
             'title' => $validated['title'],
             'departure_date' => $validated['departure_date'] ?? null,
             'description' => $validated['description'] ?? null,
-            'image_path' => $validated['image_path'],
+            'image_path' => $uploadedPaths[0],
+            'images' => $uploadedPaths,
         ]);
 
-        return back()->with('success', 'Foto galeri & keterangan keberangkatan berhasil ditambahkan.');
+        return back()->with('success', count($uploadedPaths) . ' foto keberangkatan berhasil ditambahkan.');
     }
 
     public function update(Request $request, Gallery $gallery)
@@ -47,29 +61,38 @@ class GalleryController extends Controller
             'title' => ['required', 'string', 'max:255'],
             'departure_date' => ['nullable', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
+            'images' => ['nullable', 'array'],
+            'images.*' => ['image', 'mimes:jpeg,png,jpg,webp', 'max:10240'],
             'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:10240'],
         ]);
 
-        if ($request->hasFile('image')) {
+        $uploadedPaths = is_array($gallery->images) ? $gallery->images : [$gallery->image_path];
+        $targetDir = public_path('images/album');
+        if (!File::isDirectory($targetDir)) {
+            File::makeDirectory($targetDir, 0755, true);
+        }
+
+        if ($request->hasFile('images')) {
+            $newPaths = [];
+            foreach ($request->file('images') as $file) {
+                $filename = time() . '_' . uniqid() . '_' . preg_replace('/[^a-zA-Z0-9._-]/', '', $file->getClientOriginalName());
+                $file->move($targetDir, $filename);
+                $newPaths[] = '/images/album/' . $filename;
+            }
+            $uploadedPaths = $newPaths;
+        } elseif ($request->hasFile('image')) {
             $file = $request->file('image');
             $filename = time() . '_' . preg_replace('/[^a-zA-Z0-9._-]/', '', $file->getClientOriginalName());
-            
-            $targetDir = public_path('images/album');
-            if (!File::isDirectory($targetDir)) {
-                File::makeDirectory($targetDir, 0755, true);
-            }
-
             $file->move($targetDir, $filename);
-            $validated['image_path'] = '/images/album/' . $filename;
-        } else {
-            $validated['image_path'] = $gallery->image_path;
+            $uploadedPaths = ['/images/album/' . $filename];
         }
 
         $gallery->update([
             'title' => $validated['title'],
             'departure_date' => $validated['departure_date'] ?? null,
             'description' => $validated['description'] ?? null,
-            'image_path' => $validated['image_path'],
+            'image_path' => $uploadedPaths[0] ?? $gallery->image_path,
+            'images' => $uploadedPaths,
         ]);
 
         return back()->with('success', 'Foto galeri & keterangan keberangkatan berhasil diperbarui.');
