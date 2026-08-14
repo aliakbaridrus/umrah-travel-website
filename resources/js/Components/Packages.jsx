@@ -289,13 +289,14 @@ function PackageCard({ pkg }) {
           href={`https://wa.me/6281234567890?text=${waText}`}
           target="_blank"
           rel="noopener noreferrer"
-          className={`block text-center py-3 rounded-xl font-bold text-sm transition-all shadow-xs ${
+          className={`flex items-center justify-center gap-2 text-center py-3 rounded-xl font-bold text-sm transition-all shadow-xs ${
             pkg.popular
-              ? "text-slate-950 hover:scale-[1.02] bg-gradient-to-r from-gold via-gold-light to-gold shadow-gold/20"
-              : "border-2 border-gold text-slate-900 hover:bg-gold hover:text-slate-950"
+              ? "text-slate-950 hover:scale-[1.02] bg-gradient-to-r from-gold via-amber-300 to-gold shadow-gold/20 hover:brightness-105"
+              : "border-2 border-gold text-slate-900 hover:bg-gold hover:text-slate-950 hover:scale-[1.01]"
           }`}
         >
-          Daftar via WhatsApp
+          <span>Daftar Paket via WhatsApp</span>
+          <span className="text-xs">→</span>
         </a>
       </div>
     </div>
