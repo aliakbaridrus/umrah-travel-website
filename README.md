@@ -12,9 +12,11 @@ Akses Dashboard Admin melalui link berikut:
 - **Password Default:** `admin123`
 - **Dashboard Admin:** `http://localhost:8000/admin`
 
-### Fitur Admin Panel:
+### Fitur Utama Sistem:
 1. **Manajemen Paket Harga:** Tambah, edit, & hapus paket harga umrah/haji.
-2. **Manajemen Galeri & Keberangkatan:** Upload foto dokumentasi jamaah lengkap dengan tanggal keberangkatan & deskripsi rombongan.
+2. **Manajemen Galeri & Keberangkatan:** Multi-upload foto dokumentasi jamaah dengan tanggal keberangkatan & deskripsi kloter.
+3. **Slider Galeri Horizontal (Reel):** Geser ke samping histori perjalanan jamaah dengan Lightbox interaktif.
+4. **Konsultasi WhatsApp Cepat:** Widget floating dan form konsultasi otomatis terhubung ke WhatsApp resmi.
 
 ---
 
