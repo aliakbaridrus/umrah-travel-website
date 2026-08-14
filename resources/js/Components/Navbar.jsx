@@ -1,16 +1,35 @@
-import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Menu, X, PhoneCall } from "lucide-react";
 import { NAV_LINKS } from "../navLinks";
 import useActiveSection from "../hooks/useActiveSection";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const active = useActiveSection(NAV_LINKS.map((l) => l.id));
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (totalHeight > 0) {
+        const currentProgress = (window.scrollY / totalHeight) * 100;
+        setScrollProgress(Math.min(100, Math.max(0, currentProgress)));
+      }
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
     <nav
       className="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-white/95 backdrop-blur-md border-b border-gray-200/80 shadow-xs"
     >
+      {/* Scroll Progress Bar */}
+      <div
+        className="absolute top-0 left-0 h-[3px] bg-gradient-to-r from-gold via-amber-300 to-gold z-50 transition-all duration-100 ease-out"
+        style={{ width: `${scrollProgress}%` }}
+      />
+
       <div className="w-full px-4 sm:px-8 md:px-12 flex items-center justify-between h-16">
         <a href="#beranda" className="flex items-center">
           <img
@@ -32,6 +51,18 @@ export default function Navbar() {
               {link.label}
             </a>
           ))}
+        </div>
+
+        {/* Quick Consultation Button on Desktop */}
+        <div className="hidden lg:flex items-center">
+          <a
+            href="https://wa.me/6281234567890?text=Assalamu'alaikum%20Admin%20KSA%20Tour,%20saya%20ingin%20konsultasi%20paket%20umrah"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-4 py-2 bg-gradient-to-r from-gold to-amber-400 text-slate-950 font-bold text-xs rounded-xl hover:brightness-110 transition-all shadow-xs flex items-center gap-2"
+          >
+            <PhoneCall size={14} /> Hubungi Kami
+          </a>
         </div>
 
         <button
@@ -57,6 +88,16 @@ export default function Navbar() {
               {link.label}
             </a>
           ))}
+          <div className="p-4 bg-slate-50">
+            <a
+              href="https://wa.me/6281234567890?text=Assalamu'alaikum%20Admin%20KSA%20Tour,%20saya%20ingin%20konsultasi%20paket%20umrah"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full py-2.5 bg-gradient-to-r from-gold to-amber-400 text-slate-950 font-bold text-xs rounded-xl text-center flex items-center justify-center gap-2"
+            >
+              <PhoneCall size={14} /> Hubungi Kami via WhatsApp
+            </a>
+          </div>
         </div>
       )}
     </nav>
