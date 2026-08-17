@@ -6,19 +6,17 @@ import {
   ChevronLeft,
   ChevronRight,
   Layers,
-  LayoutGrid,
-  SlidersHorizontal,
   Sparkles,
-  Camera
+  Play,
+  ArrowRight
 } from "lucide-react";
 import Lightbox from "./Lightbox";
 
 export default function Gallery({ photos = [] }) {
-  const [activeIndex, setActiveIndex] = useState(null);
-  const [viewMode, setViewMode] = useState("horizontal"); // 'horizontal' | 'grid'
+  const [activeAlbumIndex, setActiveAlbumIndex] = useState(null);
   const sliderRef = useRef(null);
 
-  const displayPhotos = photos.filter(
+  const displayAlbums = photos.filter(
     (p) =>
       !p.src.toLowerCase().includes("logo_") &&
       !p.src.toLowerCase().includes("hero-")
@@ -27,164 +25,159 @@ export default function Gallery({ photos = [] }) {
   // Horizontal Scroll Handler
   const scroll = (direction) => {
     if (sliderRef.current) {
-      const scrollAmount = direction === "left" ? -380 : 380;
+      const scrollAmount = direction === "left" ? -400 : 400;
       sliderRef.current.scrollBy({ left: scrollAmount, behavior: "smooth" });
     }
   };
 
   return (
-    <section id="galeri" className="py-20 bg-white relative overflow-hidden select-none">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+    <section id="galeri" className="py-20 bg-slate-50/70 relative overflow-hidden select-none">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div>
-            <span className="text-gold text-xs font-bold tracking-widest uppercase flex items-center gap-1.5">
-              <Sparkles size={14} /> Dokumentasi & Histori
+            <span className="text-gold text-xs font-extrabold tracking-widest uppercase flex items-center gap-1.5">
+              <Sparkles size={14} /> Dokumentasi & Histori Perjalanan
             </span>
             <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">
-              Histori Galeri Keberangkatan
+              Album Galeri Keberangkatan
             </h2>
             <div className="w-16 h-0.5 bg-gold mt-3" />
             <p className="text-slate-600 mt-3 max-w-xl text-sm leading-relaxed">
-              Geser ke samping untuk melihat kumpulan foto perjalanan, manasik, dan keberangkatan jamaah KSA Tour Travel ke Tanah Suci.
+              Klik pada album keberangkatan untuk membuka dan menggeser seluruh foto dokumentasi perjalanan jamaah KSA Tour Travel.
             </p>
           </div>
 
-          {/* Controls: View Mode & Scroll Buttons */}
-          <div className="flex items-center gap-3 shrink-0">
-            {/* View Mode Toggle */}
-            <div className="bg-slate-100 p-1 rounded-xl flex items-center border border-gray-200">
+          {/* Navigation Controls */}
+          {displayAlbums.length > 1 && (
+            <div className="flex items-center gap-2 shrink-0">
               <button
-                onClick={() => setViewMode("horizontal")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
-                  viewMode === "horizontal"
-                    ? "bg-white text-slate-950 shadow-xs"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
-                title="Tampilan Slider Horizontal"
+                onClick={() => scroll("left")}
+                aria-label="Scroll ke kiri"
+                className="w-11 h-11 rounded-2xl border border-gray-200 bg-white hover:border-gold hover:bg-gold/10 text-slate-700 hover:text-gold flex items-center justify-center transition-all shadow-xs cursor-pointer active:scale-95"
               >
-                <SlidersHorizontal size={14} /> Geser Samping
+                <ChevronLeft size={22} />
               </button>
               <button
-                onClick={() => setViewMode("grid")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
-                  viewMode === "grid"
-                    ? "bg-white text-slate-950 shadow-xs"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
-                title="Tampilan Grid"
+                onClick={() => scroll("right")}
+                aria-label="Scroll ke kanan"
+                className="w-11 h-11 rounded-2xl border border-gray-200 bg-white hover:border-gold hover:bg-gold/10 text-slate-700 hover:text-gold flex items-center justify-center transition-all shadow-xs cursor-pointer active:scale-95"
               >
-                <LayoutGrid size={14} /> Grid
+                <ChevronRight size={22} />
               </button>
             </div>
-
-            {/* Horizontal Arrow Buttons */}
-            {viewMode === "horizontal" && displayPhotos.length > 0 && (
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={() => scroll("left")}
-                  aria-label="Scroll ke kiri"
-                  className="w-10 h-10 rounded-full border border-gray-200 bg-white hover:border-gold hover:bg-gold/10 text-slate-700 hover:text-gold flex items-center justify-center transition-all shadow-xs cursor-pointer"
-                >
-                  <ChevronLeft size={20} />
-                </button>
-                <button
-                  onClick={() => scroll("right")}
-                  aria-label="Scroll ke kanan"
-                  className="w-10 h-10 rounded-full border border-gray-200 bg-white hover:border-gold hover:bg-gold/10 text-slate-700 hover:text-gold flex items-center justify-center transition-all shadow-xs cursor-pointer"
-                >
-                  <ChevronRight size={20} />
-                </button>
-              </div>
-            )}
-          </div>
+          )}
         </div>
 
         {/* Empty State */}
-        {displayPhotos.length === 0 ? (
-          <div className="max-w-lg mx-auto text-center bg-slate-50 rounded-2xl border border-gray-200/80 shadow-xs py-14 px-6">
+        {displayAlbums.length === 0 ? (
+          <div className="max-w-lg mx-auto text-center bg-white rounded-3xl border border-gray-200/80 shadow-xs py-14 px-6">
             <div className="w-14 h-14 rounded-full bg-gold/10 flex items-center justify-center mx-auto mb-4">
               <Images size={26} className="text-gold" />
             </div>
             <p className="font-heading font-bold text-slate-900 text-lg mb-2">
-              Galeri keberangkatan masih kosong
+              Album keberangkatan masih kosong
             </p>
             <p className="text-slate-500 text-sm leading-relaxed">
-              Foto dokumentasi keberangkatan jamaah dapat ditambahkan melalui <strong>Dashboard Admin</strong> di menu <code>/admin</code>.
+              Foto dokumentasi keberangkatan dapat ditambahkan melalui <strong>Dashboard Admin</strong> di menu <code>/admin</code>.
             </p>
           </div>
-        ) : viewMode === "horizontal" ? (
-          /* HORIZONTAL SCROLL REEL (SLIDER SAMPING) */
+        ) : (
+          /* HORIZONTAL ALBUM REEL (1 CARD PER ALBUM / EVENT) */
           <div className="relative">
             <div
               ref={sliderRef}
-              className="flex gap-5 overflow-x-auto pb-6 pt-2 scroll-smooth no-scrollbar snap-x snap-mandatory"
+              className="flex gap-6 overflow-x-auto pb-6 pt-2 scroll-smooth no-scrollbar snap-x snap-mandatory"
               style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
             >
-              {displayPhotos.map((photo, i) => {
-                const totalImg = photo.totalImages || 1;
-                const imgNum = (photo.imageIndex !== undefined ? photo.imageIndex : i) + 1;
+              {displayAlbums.map((album, i) => {
+                const totalImg = album.totalImages || (album.images ? album.images.length : 1);
+                const albumImages = album.images && album.images.length > 0 ? album.images : [album.src];
 
                 return (
                   <div
-                    key={photo.id || i}
-                    onClick={() => setActiveIndex(i)}
-                    className="min-w-[280px] sm:min-w-[320px] md:min-w-[360px] max-w-[360px] snap-start bg-white border border-gray-200/80 rounded-2xl overflow-hidden shadow-md hover:shadow-xl hover:border-gold/60 transition-all duration-300 flex flex-col justify-between group cursor-pointer"
+                    key={album.id || i}
+                    onClick={() => setActiveAlbumIndex(i)}
+                    className="min-w-[300px] sm:min-w-[350px] md:min-w-[400px] max-w-[420px] snap-start bg-white border border-gray-200/80 rounded-3xl overflow-hidden shadow-md hover:shadow-2xl hover:border-gold/60 transition-all duration-500 flex flex-col justify-between group cursor-pointer transform hover:-translate-y-1.5"
                   >
                     <div>
-                      {/* Image Stage with Photo Count & Date Badge */}
+                      {/* Interactive Image Stage */}
                       <div className="relative aspect-[4/3] bg-slate-950 overflow-hidden">
                         <img
-                          src={photo.src}
-                          alt={photo.alt || photo.title}
+                          src={albumImages[0]}
+                          alt={album.title || album.alt}
                           loading="lazy"
-                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                         />
 
+                        {/* Stacked Shadow Effect Behind Cover (Gaya Tumpukan Album) */}
+                        {totalImg > 1 && (
+                          <div className="absolute inset-0 ring-1 ring-inset ring-black/10" />
+                        )}
+
                         {/* Top Left: Departure Date Badge */}
-                        {photo.departureDate && (
-                          <span className="absolute top-3 left-3 bg-slate-950/85 backdrop-blur-md border border-gold/40 text-gold text-xs font-extrabold px-3 py-1 rounded-xl z-10 shadow-xs flex items-center gap-1.5">
-                            <Calendar size={13} /> {photo.departureDate}
+                        {album.departureDate && (
+                          <span className="absolute top-3.5 left-3.5 bg-slate-950/85 backdrop-blur-md border border-gold/50 text-gold text-xs font-extrabold px-3 py-1.5 rounded-xl z-10 shadow-lg flex items-center gap-1.5">
+                            <Calendar size={13} /> {album.departureDate}
                           </span>
                         )}
 
-                        {/* Top Right: Photo series indicator */}
-                        {totalImg > 1 ? (
-                          <span className="absolute top-3 right-3 bg-slate-950/85 backdrop-blur-md border border-white/20 text-white text-xs font-bold px-2.5 py-1 rounded-xl z-10 shadow-xs flex items-center gap-1.5">
-                            <Camera size={13} className="text-gold" /> Foto {imgNum}/{totalImg}
-                          </span>
-                        ) : (
-                          <span className="absolute top-3 right-3 bg-slate-950/85 backdrop-blur-md border border-white/20 text-white text-xs font-bold px-2.5 py-1 rounded-xl z-10 shadow-xs flex items-center gap-1.5">
-                            <Layers size={13} className="text-gold" /> Galeri Foto
-                          </span>
+                        {/* Top Right: Total Photos Count Badge */}
+                        <span className="absolute top-3.5 right-3.5 bg-slate-950/85 backdrop-blur-md border border-white/20 text-white text-xs font-extrabold px-3 py-1.5 rounded-xl z-10 shadow-lg flex items-center gap-1.5">
+                          <Layers size={14} className="text-gold animate-pulse" /> {totalImg} Foto
+                        </span>
+
+                        {/* Mini Thumbnail Stack Preview Indicator */}
+                        {totalImg > 1 && (
+                          <div className="absolute bottom-3 left-3 z-10 flex items-center -space-x-2">
+                            {albumImages.slice(0, 3).map((img, idx) => (
+                              <div
+                                key={idx}
+                                className="w-8 h-8 rounded-lg overflow-hidden border-2 border-white/80 shadow-md transform transition-transform group-hover:translate-x-1"
+                              >
+                                <img src={img} alt="thumb" className="w-full h-full object-cover" />
+                              </div>
+                            ))}
+                            {totalImg > 3 && (
+                              <div className="w-8 h-8 rounded-lg bg-slate-950/90 text-gold text-[10px] font-black flex items-center justify-center border-2 border-white/80 shadow-md">
+                                +{totalImg - 3}
+                              </div>
+                            )}
+                          </div>
                         )}
 
-                        {/* Hover Overlay Hint */}
-                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-4 flex items-end justify-between">
-                          <span className="text-white text-xs font-bold flex items-center gap-1.5">
-                            <Expand size={15} className="text-gold" /> Perbesar Foto
+                        {/* Hover Overlay with Cool Glassmorphism */}
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-5 flex items-end justify-between">
+                          <div className="flex items-center gap-2 text-white font-bold text-xs">
+                            <div className="w-8 h-8 rounded-full bg-gold/90 text-slate-950 flex items-center justify-center shadow-lg">
+                              <Expand size={15} />
+                            </div>
+                            <span>Klik untuk Buka & Geser Foto</span>
+                          </div>
+                          <span className="text-gold font-extrabold text-xs flex items-center gap-1">
+                            Buka Album <ArrowRight size={14} />
                           </span>
-                          <span className="text-gold text-xs font-extrabold">Lihat Jelas →</span>
                         </div>
                       </div>
 
-                      {/* Content Card Body */}
-                      <div className="p-5">
-                        <h3 className="font-heading font-extrabold text-slate-900 text-base leading-snug group-hover:text-gold transition-colors line-clamp-2">
-                          {photo.title || photo.alt}
+                      {/* Content Body */}
+                      <div className="p-6">
+                        <h3 className="font-heading font-extrabold text-slate-900 text-lg leading-snug group-hover:text-gold transition-colors line-clamp-2">
+                          {album.title || album.alt}
                         </h3>
-                        {photo.description && (
-                          <p className="text-slate-600 text-xs sm:text-sm mt-2 line-clamp-2 leading-relaxed">
-                            {photo.description}
+                        {album.description && (
+                          <p className="text-slate-600 text-xs sm:text-sm mt-2 line-clamp-2 leading-relaxed font-medium">
+                            {album.description}
                           </p>
                         )}
                       </div>
                     </div>
 
-                    {/* Card Footer Action */}
-                    <div className="px-5 pb-5 pt-0">
-                      <div className="w-full py-2.5 rounded-xl bg-slate-50 group-hover:bg-gold text-slate-700 group-hover:text-slate-950 font-bold text-xs transition-colors flex items-center justify-center gap-2 border border-gray-100">
-                        <Images size={15} /> Lihat Foto ({imgNum}/{totalImg})
+                    {/* Card Footer Button */}
+                    <div className="px-6 pb-6 pt-0">
+                      <div className="w-full py-3 rounded-2xl bg-slate-100 group-hover:bg-gradient-to-r group-hover:from-gold group-hover:to-amber-400 text-slate-700 group-hover:text-slate-950 font-extrabold text-xs transition-all duration-300 flex items-center justify-center gap-2 border border-gray-200/80 group-hover:border-transparent shadow-xs">
+                        <Images size={15} />
+                        <span>Buka & Geser Foto Album ({totalImg} Foto)</span>
                       </div>
                     </div>
                   </div>
@@ -192,79 +185,21 @@ export default function Gallery({ photos = [] }) {
               })}
             </div>
 
-            {/* Scroll Hint indicator for mobile users */}
+            {/* Mobile Scroll Hint */}
             <p className="text-center text-slate-400 text-xs mt-3 flex items-center justify-center gap-1.5 sm:hidden">
-              <span>← Geser ke samping untuk melihat foto lainnya →</span>
+              <span>← Geser ke samping untuk melihat album lainnya →</span>
             </p>
-          </div>
-        ) : (
-          /* GRID VIEW MODE */
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {displayPhotos.map((photo, i) => {
-              const totalImg = photo.totalImages || 1;
-              const imgNum = (photo.imageIndex !== undefined ? photo.imageIndex : i) + 1;
-
-              return (
-                <div
-                  key={photo.id || i}
-                  onClick={() => setActiveIndex(i)}
-                  className="bg-white border border-gray-200/80 rounded-2xl overflow-hidden shadow-md hover:shadow-xl hover:border-gold/60 transition-all duration-300 flex flex-col justify-between group cursor-pointer"
-                >
-                  <div>
-                    <div className="relative aspect-[4/3] bg-slate-950 overflow-hidden">
-                      <img
-                        src={photo.src}
-                        alt={photo.alt || photo.title}
-                        loading="lazy"
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                      {photo.departureDate && (
-                        <span className="absolute top-3 left-3 bg-slate-950/85 backdrop-blur-md border border-gold/40 text-gold text-xs font-extrabold px-3 py-1 rounded-xl z-10 shadow-xs flex items-center gap-1.5">
-                          <Calendar size={13} /> {photo.departureDate}
-                        </span>
-                      )}
-                      {totalImg > 1 ? (
-                        <span className="absolute top-3 right-3 bg-slate-950/85 backdrop-blur-md border border-white/20 text-white text-xs font-bold px-2.5 py-1 rounded-xl z-10 shadow-xs flex items-center gap-1.5">
-                          <Camera size={13} className="text-gold" /> Foto {imgNum}/{totalImg}
-                        </span>
-                      ) : (
-                        <span className="absolute top-3 right-3 bg-slate-950/85 backdrop-blur-md border border-white/20 text-white text-xs font-bold px-2.5 py-1 rounded-xl z-10 shadow-xs flex items-center gap-1.5">
-                          <Layers size={13} className="text-gold" /> Galeri Foto
-                        </span>
-                      )}
-                    </div>
-
-                    <div className="p-5">
-                      <h3 className="font-heading font-extrabold text-slate-900 text-base leading-snug group-hover:text-gold transition-colors line-clamp-2">
-                        {photo.title || photo.alt}
-                      </h3>
-                      {photo.description && (
-                        <p className="text-slate-600 text-xs sm:text-sm mt-2 line-clamp-2 leading-relaxed">
-                          {photo.description}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="px-5 pb-5 pt-0">
-                    <div className="w-full py-2.5 rounded-xl bg-slate-50 group-hover:bg-gold text-slate-700 group-hover:text-slate-950 font-bold text-xs transition-colors flex items-center justify-center gap-2 border border-gray-100">
-                      <Images size={15} /> Lihat Foto ({imgNum}/{totalImg})
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
           </div>
         )}
       </div>
 
-      {/* Interactive Lightbox Viewer */}
-      {activeIndex !== null && (
+      {/* Lightbox / Full Album Viewer */}
+      {activeAlbumIndex !== null && (
         <Lightbox
-          photos={displayPhotos}
-          index={activeIndex}
-          onClose={() => setActiveIndex(null)}
-          onNavigate={setActiveIndex}
+          photos={displayAlbums}
+          index={activeAlbumIndex}
+          onClose={() => setActiveAlbumIndex(null)}
+          onNavigate={setActiveAlbumIndex}
         />
       )}
     </section>
