@@ -38,42 +38,40 @@ class HomeController extends Controller
         if ($dbGalleries->count() > 0) {
             foreach ($dbGalleries as $gal) {
                 $imgs = is_array($gal->images) && count($gal->images) > 0 ? $gal->images : [$gal->image_path];
-                foreach ($imgs as $idx => $imgSrc) {
-                    $formattedPhotos[] = [
-                        'id' => $gal->id . '_' . $idx,
-                        'batchId' => $gal->id,
-                        'src' => $imgSrc,
-                        'images' => $imgs,
-                        'imageIndex' => $idx,
-                        'totalImages' => count($imgs),
-                        'alt' => $gal->title . (count($imgs) > 1 ? ' (' . ($idx + 1) . '/' . count($imgs) . ')' : ''),
-                        'title' => $gal->title,
-                        'departureDate' => $gal->departure_date ?? '',
-                        'description' => $gal->description ?? '',
-                    ];
-                }
+                $formattedPhotos[] = [
+                    'id' => $gal->id,
+                    'src' => $imgs[0] ?? $gal->image_path,
+                    'images' => $imgs,
+                    'totalImages' => count($imgs),
+                    'alt' => $gal->title,
+                    'title' => $gal->title,
+                    'departureDate' => $gal->departure_date ?? '',
+                    'description' => $gal->description ?? '',
+                ];
             }
         } else {
             // Fallback: Check physical directory if DB is empty
             $albumDir = public_path('images/album');
             if (File::isDirectory($albumDir)) {
                 $files = File::files($albumDir);
+                $fallbackImages = [];
                 foreach ($files as $file) {
                     $filename = $file->getFilename();
                     if (!str_starts_with($filename, 'logo_') && !str_starts_with($filename, 'hero-')) {
-                        $formattedPhotos[] = [
-                            'id' => $filename,
-                            'batchId' => 1,
-                            'src' => '/images/album/' . $filename,
-                            'images' => ['/images/album/' . $filename],
-                            'imageIndex' => 0,
-                            'totalImages' => 1,
-                            'alt' => 'Dokumentasi Jamaah KSA Tour',
-                            'title' => 'Dokumentasi Jamaah KSA Tour',
-                            'departureDate' => 'Keberangkatan Terkini',
-                            'description' => 'Momen kebersamaan dan kekhusyukan jamaah KSA Tour di Tanah Suci.',
-                        ];
+                        $fallbackImages[] = '/images/album/' . $filename;
                     }
+                }
+                if (count($fallbackImages) > 0) {
+                    $formattedPhotos[] = [
+                        'id' => 1,
+                        'src' => $fallbackImages[0],
+                        'images' => $fallbackImages,
+                        'totalImages' => count($fallbackImages),
+                        'alt' => 'Dokumentasi Jamaah KSA Tour',
+                        'title' => 'Dokumentasi Jamaah KSA Tour',
+                        'departureDate' => 'Keberangkatan Terkini',
+                        'description' => 'Momen kebersamaan dan kekhusyukan jamaah KSA Tour di Tanah Suci.',
+                    ];
                 }
             }
         }
