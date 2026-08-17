@@ -48,7 +48,7 @@ export default function Dashboard({ packages = [], galleries = [] }) {
     title: "",
     departure_date: "",
     description: "",
-    image: null,
+    images: [],
   });
 
   // Open Add/Edit Package Modal
@@ -63,11 +63,11 @@ export default function Dashboard({ packages = [], galleries = [] }) {
         price: pkg.price || "",
         hotel_star: pkg.hotel_star || 4,
         hotel_name: pkg.hotel_name || "",
-        airline: pkg.airline || "",
-        month: pkg.month || "",
+        airline: pkg.airline || "Saudia Airlines",
+        month: pkg.month || "September 2026",
         badge: pkg.badge || "",
         popular: !!pkg.popular,
-        features_str: Array.isArray(pkg.features) ? pkg.features.join(", ") : "",
+        features_str: Array.isArray(pkg.features) ? pkg.features.join("\n") : "",
       });
     } else {
       setEditingPkg(null);
@@ -82,8 +82,9 @@ export default function Dashboard({ packages = [], galleries = [] }) {
     const payload = {
       ...pkgForm.data,
       features: pkgForm.data.features_str
-        ? pkgForm.data.features_str.split(",").map((s) => s.trim()).filter(Boolean)
-        : [],
+        .split("\n")
+        .map((f) => f.trim())
+        .filter(Boolean),
     };
 
     if (editingPkg) {
@@ -118,11 +119,17 @@ export default function Dashboard({ packages = [], galleries = [] }) {
         title: gal.title || "",
         departure_date: gal.departure_date || "",
         description: gal.description || "",
-        image: null,
+        images: [],
       });
     } else {
       setEditingGal(null);
       galForm.reset();
+      galForm.setData({
+        title: "",
+        departure_date: "",
+        description: "",
+        images: [],
+      });
     }
     setGalModalOpen(true);
   };
@@ -130,15 +137,28 @@ export default function Dashboard({ packages = [], galleries = [] }) {
   // Submit Gallery Form
   const handleGalSubmit = (e) => {
     e.preventDefault();
+    const formData = new FormData();
+    formData.append("title", galForm.data.title || "");
+    formData.append("departure_date", galForm.data.departure_date || "");
+    formData.append("description", galForm.data.description || "");
+
+    if (galForm.data.images && galForm.data.images.length > 0) {
+      for (let i = 0; i < galForm.data.images.length; i++) {
+        formData.append("images[]", galForm.data.images[i]);
+      }
+    }
+
     if (editingGal) {
-      router.post(`/admin/galleries/${editingGal.id}`, galForm.data, {
+      router.post(`/admin/galleries/${editingGal.id}`, formData, {
+        forceFormData: true,
         onSuccess: () => {
           setGalModalOpen(false);
           galForm.reset();
         },
       });
     } else {
-      router.post("/admin/galleries", galForm.data, {
+      router.post("/admin/galleries", formData, {
+        forceFormData: true,
         onSuccess: () => {
           setGalModalOpen(false);
           galForm.reset();
@@ -683,7 +703,7 @@ export default function Dashboard({ packages = [], galleries = [] }) {
                 <div>
                   <label className="block font-bold text-slate-300 mb-1">
                     {editingGal
-                      ? "Tambah / Ganti Foto Dokumentasi (Bisa pilih banyak foto)"
+                      ? "Tambah / Ganti Foto Dokumentasi (Bisa pilih banyak foto sekaligus)"
                       : "Upload File Foto Dokumentasi (Bisa pilih banyak foto sekaligus)"}
                   </label>
                   <input
@@ -691,16 +711,40 @@ export default function Dashboard({ packages = [], galleries = [] }) {
                     multiple
                     accept="image/*"
                     onChange={(e) => {
-                      const files = Array.from(e.target.files);
-                      galForm.setData("images", files);
+                      const newFiles = Array.from(e.target.files);
+                      galForm.setData("images", [...(galForm.data.images || []), ...newFiles]);
                     }}
-                    required={!editingGal}
+                    required={!editingGal && (!galForm.data.images || galForm.data.images.length === 0)}
                     className="w-full text-slate-300 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-gold file:text-slate-950 hover:file:brightness-110 cursor-pointer bg-slate-950 border border-slate-700 rounded-xl p-2"
                   />
                   {galForm.data.images && galForm.data.images.length > 0 && (
-                    <p className="text-gold text-[11px] font-bold mt-1.5 flex items-center gap-1">
-                      ✓ {galForm.data.images.length} file foto siap di-upload
-                    </p>
+                    <div className="mt-3">
+                      <p className="text-gold text-xs font-bold mb-2 flex items-center gap-1">
+                        ✓ {galForm.data.images.length} foto dipilih (siap di-upload):
+                      </p>
+                      <div className="grid grid-cols-4 sm:grid-cols-6 gap-2 max-h-36 overflow-y-auto p-1.5 bg-slate-950 rounded-xl border border-slate-800">
+                        {galForm.data.images.map((file, idx) => (
+                          <div key={idx} className="relative group aspect-square rounded-lg overflow-hidden border border-slate-700">
+                            <img
+                              src={URL.createObjectURL(file)}
+                              alt={file.name}
+                              className="w-full h-full object-cover"
+                            />
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const filtered = galForm.data.images.filter((_, i) => i !== idx);
+                                galForm.setData("images", filtered);
+                              }}
+                              className="absolute top-1 right-1 w-5 h-5 rounded-full bg-red-600 text-white flex items-center justify-center text-[10px] opacity-90 hover:opacity-100 cursor-pointer"
+                              title="Hapus foto ini"
+                            >
+                              ✕
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
                   )}
                 </div>
 

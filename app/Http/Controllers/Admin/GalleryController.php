@@ -15,9 +15,9 @@ class GalleryController extends Controller
             'title' => ['required', 'string', 'max:255'],
             'departure_date' => ['nullable', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
-            'images' => ['nullable', 'array'],
-            'images.*' => ['image', 'mimes:jpeg,png,jpg,webp', 'max:10240'],
-            'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:10240'],
+            'images' => ['nullable'],
+            'images.*' => ['nullable', 'file', 'mimes:jpeg,png,jpg,webp,gif,jfif,heic', 'max:25600'],
+            'image' => ['nullable', 'file', 'mimes:jpeg,png,jpg,webp,gif,jfif,heic', 'max:25600'],
         ]);
 
         $uploadedPaths = [];
@@ -26,22 +26,35 @@ class GalleryController extends Controller
             File::makeDirectory($targetDir, 0755, true);
         }
 
-        // Handle multiple files
+        // Handle multiple files from input 'images'
         if ($request->hasFile('images')) {
-            foreach ($request->file('images') as $file) {
-                $filename = time() . '_' . uniqid() . '_' . preg_replace('/[^a-zA-Z0-9._-]/', '', $file->getClientOriginalName());
+            $files = $request->file('images');
+            if (!is_array($files)) {
+                $files = [$files];
+            }
+            foreach ($files as $file) {
+                if ($file && $file->isValid()) {
+                    $cleanName = preg_replace('/[^a-zA-Z0-9._-]/', '', $file->getClientOriginalName());
+                    $filename = time() . '_' . uniqid() . '_' . $cleanName;
+                    $file->move($targetDir, $filename);
+                    $uploadedPaths[] = '/images/album/' . $filename;
+                }
+            }
+        }
+
+        // Handle single file fallback from input 'image'
+        if ($request->hasFile('image')) {
+            $file = $request->file('image');
+            if ($file && $file->isValid()) {
+                $cleanName = preg_replace('/[^a-zA-Z0-9._-]/', '', $file->getClientOriginalName());
+                $filename = time() . '_' . uniqid() . '_' . $cleanName;
                 $file->move($targetDir, $filename);
                 $uploadedPaths[] = '/images/album/' . $filename;
             }
-        } elseif ($request->hasFile('image')) {
-            $file = $request->file('image');
-            $filename = time() . '_' . preg_replace('/[^a-zA-Z0-9._-]/', '', $file->getClientOriginalName());
-            $file->move($targetDir, $filename);
-            $uploadedPaths[] = '/images/album/' . $filename;
         }
 
         if (empty($uploadedPaths)) {
-            return back()->withErrors(['images' => 'Minimal pilih 1 file foto untuk diupload.']);
+            return back()->withErrors(['images' => 'Silakan pilih minimal 1 file foto valid untuk diupload.']);
         }
 
         Gallery::create([
@@ -52,7 +65,7 @@ class GalleryController extends Controller
             'images' => $uploadedPaths,
         ]);
 
-        return back()->with('success', count($uploadedPaths) . ' foto keberangkatan berhasil ditambahkan.');
+        return back()->with('success', count($uploadedPaths) . ' foto keberangkatan berhasil disimpan.');
     }
 
     public function update(Request $request, Gallery $gallery)
@@ -61,30 +74,42 @@ class GalleryController extends Controller
             'title' => ['required', 'string', 'max:255'],
             'departure_date' => ['nullable', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
-            'images' => ['nullable', 'array'],
-            'images.*' => ['image', 'mimes:jpeg,png,jpg,webp', 'max:10240'],
-            'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:10240'],
+            'images' => ['nullable'],
+            'images.*' => ['nullable', 'file', 'mimes:jpeg,png,jpg,webp,gif,jfif,heic', 'max:25600'],
+            'image' => ['nullable', 'file', 'mimes:jpeg,png,jpg,webp,gif,jfif,heic', 'max:25600'],
         ]);
 
-        $uploadedPaths = is_array($gallery->images) ? $gallery->images : [$gallery->image_path];
+        $uploadedPaths = is_array($gallery->images) && count($gallery->images) > 0 ? $gallery->images : [$gallery->image_path];
         $targetDir = public_path('images/album');
         if (!File::isDirectory($targetDir)) {
             File::makeDirectory($targetDir, 0755, true);
         }
 
         if ($request->hasFile('images')) {
-            $newPaths = [];
-            foreach ($request->file('images') as $file) {
-                $filename = time() . '_' . uniqid() . '_' . preg_replace('/[^a-zA-Z0-9._-]/', '', $file->getClientOriginalName());
-                $file->move($targetDir, $filename);
-                $newPaths[] = '/images/album/' . $filename;
+            $files = $request->file('images');
+            if (!is_array($files)) {
+                $files = [$files];
             }
-            $uploadedPaths = $newPaths;
+            $newPaths = [];
+            foreach ($files as $file) {
+                if ($file && $file->isValid()) {
+                    $cleanName = preg_replace('/[^a-zA-Z0-9._-]/', '', $file->getClientOriginalName());
+                    $filename = time() . '_' . uniqid() . '_' . $cleanName;
+                    $file->move($targetDir, $filename);
+                    $newPaths[] = '/images/album/' . $filename;
+                }
+            }
+            if (count($newPaths) > 0) {
+                $uploadedPaths = $newPaths;
+            }
         } elseif ($request->hasFile('image')) {
             $file = $request->file('image');
-            $filename = time() . '_' . preg_replace('/[^a-zA-Z0-9._-]/', '', $file->getClientOriginalName());
-            $file->move($targetDir, $filename);
-            $uploadedPaths = ['/images/album/' . $filename];
+            if ($file && $file->isValid()) {
+                $cleanName = preg_replace('/[^a-zA-Z0-9._-]/', '', $file->getClientOriginalName());
+                $filename = time() . '_' . uniqid() . '_' . $cleanName;
+                $file->move($targetDir, $filename);
+                $uploadedPaths = ['/images/album/' . $filename];
+            }
         }
 
         $gallery->update([

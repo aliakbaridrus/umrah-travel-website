@@ -8,7 +8,8 @@ import {
   Layers,
   LayoutGrid,
   SlidersHorizontal,
-  Sparkles
+  Sparkles,
+  Camera
 } from "lucide-react";
 import Lightbox from "./Lightbox";
 
@@ -45,7 +46,7 @@ export default function Gallery({ photos = [] }) {
             </h2>
             <div className="w-16 h-0.5 bg-gold mt-3" />
             <p className="text-slate-600 mt-3 max-w-xl text-sm leading-relaxed">
-              Geser ke samping untuk melihat kumpulan momen perjalanan, manasik, dan keberangkatan jamaah KSA Tour Travel ke Tanah Suci.
+              Geser ke samping untuk melihat kumpulan foto perjalanan, manasik, dan keberangkatan jamaah KSA Tour Travel ke Tanah Suci.
             </p>
           </div>
 
@@ -55,7 +56,7 @@ export default function Gallery({ photos = [] }) {
             <div className="bg-slate-100 p-1 rounded-xl flex items-center border border-gray-200">
               <button
                 onClick={() => setViewMode("horizontal")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
                   viewMode === "horizontal"
                     ? "bg-white text-slate-950 shadow-xs"
                     : "text-slate-600 hover:text-slate-900"
@@ -66,7 +67,7 @@ export default function Gallery({ photos = [] }) {
               </button>
               <button
                 onClick={() => setViewMode("grid")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
                   viewMode === "grid"
                     ? "bg-white text-slate-950 shadow-xs"
                     : "text-slate-600 hover:text-slate-900"
@@ -83,14 +84,14 @@ export default function Gallery({ photos = [] }) {
                 <button
                   onClick={() => scroll("left")}
                   aria-label="Scroll ke kiri"
-                  className="w-10 h-10 rounded-full border border-gray-200 bg-white hover:border-gold hover:bg-gold/10 text-slate-700 hover:text-gold flex items-center justify-center transition-all shadow-xs"
+                  className="w-10 h-10 rounded-full border border-gray-200 bg-white hover:border-gold hover:bg-gold/10 text-slate-700 hover:text-gold flex items-center justify-center transition-all shadow-xs cursor-pointer"
                 >
                   <ChevronLeft size={20} />
                 </button>
                 <button
                   onClick={() => scroll("right")}
                   aria-label="Scroll ke kanan"
-                  className="w-10 h-10 rounded-full border border-gray-200 bg-white hover:border-gold hover:bg-gold/10 text-slate-700 hover:text-gold flex items-center justify-center transition-all shadow-xs"
+                  className="w-10 h-10 rounded-full border border-gray-200 bg-white hover:border-gold hover:bg-gold/10 text-slate-700 hover:text-gold flex items-center justify-center transition-all shadow-xs cursor-pointer"
                 >
                   <ChevronRight size={20} />
                 </button>
@@ -120,53 +121,61 @@ export default function Gallery({ photos = [] }) {
               className="flex gap-5 overflow-x-auto pb-6 pt-2 scroll-smooth no-scrollbar snap-x snap-mandatory"
               style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
             >
-              {displayPhotos.map((batch, i) => {
-                const totalImg = batch.totalImages || (batch.images ? batch.images.length : 1);
+              {displayPhotos.map((photo, i) => {
+                const totalImg = photo.totalImages || 1;
+                const imgNum = (photo.imageIndex !== undefined ? photo.imageIndex : i) + 1;
+
                 return (
                   <div
-                    key={batch.id || i}
+                    key={photo.id || i}
                     onClick={() => setActiveIndex(i)}
-                    className="min-w-[290px] sm:min-w-[340px] md:min-w-[380px] max-w-[380px] snap-start bg-white border border-gray-200/80 rounded-2xl overflow-hidden shadow-md hover:shadow-xl hover:border-gold/60 transition-all duration-300 flex flex-col justify-between group cursor-pointer"
+                    className="min-w-[280px] sm:min-w-[320px] md:min-w-[360px] max-w-[360px] snap-start bg-white border border-gray-200/80 rounded-2xl overflow-hidden shadow-md hover:shadow-xl hover:border-gold/60 transition-all duration-300 flex flex-col justify-between group cursor-pointer"
                   >
                     <div>
                       {/* Image Stage with Photo Count & Date Badge */}
                       <div className="relative aspect-[4/3] bg-slate-950 overflow-hidden">
                         <img
-                          src={batch.src}
-                          alt={batch.title || batch.alt}
+                          src={photo.src}
+                          alt={photo.alt || photo.title}
                           loading="lazy"
                           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                         />
 
                         {/* Top Left: Departure Date Badge */}
-                        {batch.departureDate && (
+                        {photo.departureDate && (
                           <span className="absolute top-3 left-3 bg-slate-950/85 backdrop-blur-md border border-gold/40 text-gold text-xs font-extrabold px-3 py-1 rounded-xl z-10 shadow-xs flex items-center gap-1.5">
-                            <Calendar size={13} /> {batch.departureDate}
+                            <Calendar size={13} /> {photo.departureDate}
                           </span>
                         )}
 
-                        {/* Top Right: Total Photos Count Badge */}
-                        <span className="absolute top-3 right-3 bg-slate-950/85 backdrop-blur-md border border-white/20 text-white text-xs font-bold px-2.5 py-1 rounded-xl z-10 shadow-xs flex items-center gap-1.5">
-                          <Layers size={13} className="text-gold" /> {totalImg} Foto
-                        </span>
+                        {/* Top Right: Photo series indicator */}
+                        {totalImg > 1 ? (
+                          <span className="absolute top-3 right-3 bg-slate-950/85 backdrop-blur-md border border-white/20 text-white text-xs font-bold px-2.5 py-1 rounded-xl z-10 shadow-xs flex items-center gap-1.5">
+                            <Camera size={13} className="text-gold" /> Foto {imgNum}/{totalImg}
+                          </span>
+                        ) : (
+                          <span className="absolute top-3 right-3 bg-slate-950/85 backdrop-blur-md border border-white/20 text-white text-xs font-bold px-2.5 py-1 rounded-xl z-10 shadow-xs flex items-center gap-1.5">
+                            <Layers size={13} className="text-gold" /> Galeri Foto
+                          </span>
+                        )}
 
                         {/* Hover Overlay Hint */}
                         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-4 flex items-end justify-between">
                           <span className="text-white text-xs font-bold flex items-center gap-1.5">
-                            <Expand size={15} className="text-gold" /> Buka Album Foto
+                            <Expand size={15} className="text-gold" /> Perbesar Foto
                           </span>
-                          <span className="text-gold text-xs font-extrabold">Lihat Selengkapnya →</span>
+                          <span className="text-gold text-xs font-extrabold">Lihat Jelas →</span>
                         </div>
                       </div>
 
                       {/* Content Card Body */}
                       <div className="p-5">
-                        <h3 className="font-heading font-extrabold text-slate-900 text-base sm:text-lg leading-snug group-hover:text-gold transition-colors line-clamp-2">
-                          {batch.title || batch.alt}
+                        <h3 className="font-heading font-extrabold text-slate-900 text-base leading-snug group-hover:text-gold transition-colors line-clamp-2">
+                          {photo.title || photo.alt}
                         </h3>
-                        {batch.description && (
+                        {photo.description && (
                           <p className="text-slate-600 text-xs sm:text-sm mt-2 line-clamp-2 leading-relaxed">
-                            {batch.description}
+                            {photo.description}
                           </p>
                         )}
                       </div>
@@ -175,55 +184,63 @@ export default function Gallery({ photos = [] }) {
                     {/* Card Footer Action */}
                     <div className="px-5 pb-5 pt-0">
                       <div className="w-full py-2.5 rounded-xl bg-slate-50 group-hover:bg-gold text-slate-700 group-hover:text-slate-950 font-bold text-xs transition-colors flex items-center justify-center gap-2 border border-gray-100">
-                        <Images size={15} /> Buka Galeri Keberangkatan ({totalImg} Foto)
+                        <Images size={15} /> Lihat Foto ({imgNum}/{totalImg})
                       </div>
                     </div>
                   </div>
                 );
               })}
             </div>
-            
+
             {/* Scroll Hint indicator for mobile users */}
             <p className="text-center text-slate-400 text-xs mt-3 flex items-center justify-center gap-1.5 sm:hidden">
-              <span>← Geser ke samping untuk melihat rombongan lainnya →</span>
+              <span>← Geser ke samping untuk melihat foto lainnya →</span>
             </p>
           </div>
         ) : (
           /* GRID VIEW MODE */
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {displayPhotos.map((batch, i) => {
-              const totalImg = batch.totalImages || (batch.images ? batch.images.length : 1);
+            {displayPhotos.map((photo, i) => {
+              const totalImg = photo.totalImages || 1;
+              const imgNum = (photo.imageIndex !== undefined ? photo.imageIndex : i) + 1;
+
               return (
                 <div
-                  key={batch.id || i}
+                  key={photo.id || i}
                   onClick={() => setActiveIndex(i)}
                   className="bg-white border border-gray-200/80 rounded-2xl overflow-hidden shadow-md hover:shadow-xl hover:border-gold/60 transition-all duration-300 flex flex-col justify-between group cursor-pointer"
                 >
                   <div>
                     <div className="relative aspect-[4/3] bg-slate-950 overflow-hidden">
                       <img
-                        src={batch.src}
-                        alt={batch.title || batch.alt}
+                        src={photo.src}
+                        alt={photo.alt || photo.title}
                         loading="lazy"
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
-                      {batch.departureDate && (
+                      {photo.departureDate && (
                         <span className="absolute top-3 left-3 bg-slate-950/85 backdrop-blur-md border border-gold/40 text-gold text-xs font-extrabold px-3 py-1 rounded-xl z-10 shadow-xs flex items-center gap-1.5">
-                          <Calendar size={13} /> {batch.departureDate}
+                          <Calendar size={13} /> {photo.departureDate}
                         </span>
                       )}
-                      <span className="absolute top-3 right-3 bg-slate-950/85 backdrop-blur-md border border-white/20 text-white text-xs font-bold px-2.5 py-1 rounded-xl z-10 shadow-xs flex items-center gap-1.5">
-                        <Layers size={13} className="text-gold" /> {totalImg} Foto
-                      </span>
+                      {totalImg > 1 ? (
+                        <span className="absolute top-3 right-3 bg-slate-950/85 backdrop-blur-md border border-white/20 text-white text-xs font-bold px-2.5 py-1 rounded-xl z-10 shadow-xs flex items-center gap-1.5">
+                          <Camera size={13} className="text-gold" /> Foto {imgNum}/{totalImg}
+                        </span>
+                      ) : (
+                        <span className="absolute top-3 right-3 bg-slate-950/85 backdrop-blur-md border border-white/20 text-white text-xs font-bold px-2.5 py-1 rounded-xl z-10 shadow-xs flex items-center gap-1.5">
+                          <Layers size={13} className="text-gold" /> Galeri Foto
+                        </span>
+                      )}
                     </div>
 
                     <div className="p-5">
-                      <h3 className="font-heading font-extrabold text-slate-900 text-base sm:text-lg leading-snug group-hover:text-gold transition-colors line-clamp-2">
-                        {batch.title || batch.alt}
+                      <h3 className="font-heading font-extrabold text-slate-900 text-base leading-snug group-hover:text-gold transition-colors line-clamp-2">
+                        {photo.title || photo.alt}
                       </h3>
-                      {batch.description && (
+                      {photo.description && (
                         <p className="text-slate-600 text-xs sm:text-sm mt-2 line-clamp-2 leading-relaxed">
-                          {batch.description}
+                          {photo.description}
                         </p>
                       )}
                     </div>
@@ -231,7 +248,7 @@ export default function Gallery({ photos = [] }) {
 
                   <div className="px-5 pb-5 pt-0">
                     <div className="w-full py-2.5 rounded-xl bg-slate-50 group-hover:bg-gold text-slate-700 group-hover:text-slate-950 font-bold text-xs transition-colors flex items-center justify-center gap-2 border border-gray-100">
-                      <Images size={15} /> Buka Galeri Keberangkatan ({totalImg} Foto)
+                      <Images size={15} /> Lihat Foto ({imgNum}/{totalImg})
                     </div>
                   </div>
                 </div>
