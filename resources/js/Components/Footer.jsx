@@ -1,11 +1,10 @@
-import { NAV_LINKS } from "../navLinks";
 import { ShieldCheck, MapPin, Phone, Mail, Lock } from "lucide-react";
 
 export default function Footer() {
   return (
     <footer className="bg-slate-950 text-white pt-16 pb-12 border-t border-gold/30 relative overflow-hidden">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-14 pb-12 border-b border-slate-800">
           {/* Col 1: Brand & Bio */}
           <div>
             <img
@@ -21,26 +20,7 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Col 2: Navigasi Cepat */}
-          <div>
-            <h4 className="font-bold text-white text-sm uppercase tracking-wider mb-4 border-b border-gold/40 pb-1 inline-block">
-              Navigasi Cepat
-            </h4>
-            <ul className="space-y-2.5">
-              {NAV_LINKS.map((link) => (
-                <li key={link.id}>
-                  <a
-                    href={`#${link.id}`}
-                    className="text-slate-400 hover:text-gold text-xs transition-colors"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Col 3: Informasi Kontak */}
+          {/* Col 2: Informasi Kontak */}
           <div>
             <h4 className="font-bold text-white text-sm uppercase tracking-wider mb-4 border-b border-gold/40 pb-1 inline-block">
               Kantor Pusat
@@ -61,7 +41,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Col 4: Keberangkatan & Admin Link */}
+          {/* Col 3: Keberangkatan & Admin Link */}
           <div>
             <h4 className="font-bold text-white text-sm uppercase tracking-wider mb-4 border-b border-gold/40 pb-1 inline-block">
               Jadwal Musim Umrah

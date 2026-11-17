@@ -30,8 +30,8 @@ export default function Navbar() {
         style={{ width: `${scrollProgress}%` }}
       />
 
-      <div className="w-full px-4 sm:px-8 md:px-12 flex items-center justify-between h-16">
-        <a href="#beranda" className="flex items-center">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16 sm:h-18">
+        <a href="#beranda" className="flex items-center shrink-0">
           <img
             src="/images/album/logo_ksa.jpg"
             alt="KSA Tour Travel"
@@ -39,27 +39,35 @@ export default function Navbar() {
           />
         </a>
 
-        <div className="hidden md:flex items-center gap-8">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.id}
-              href={`#${link.id}`}
-              className={`text-sm font-semibold transition-colors ${
-                active === link.id ? "text-gold font-bold" : "text-slate-700 hover:text-gold"
-              }`}
-            >
-              {link.label}
-            </a>
-          ))}
+        <div className="hidden md:flex items-center gap-1 lg:gap-2">
+          {NAV_LINKS.map((link) => {
+            const isActive = active === link.id;
+            return (
+              <a
+                key={link.id}
+                href={`#${link.id}`}
+                className={`relative px-3.5 py-2 rounded-xl text-sm font-semibold transition-all duration-200 ${
+                  isActive
+                    ? "text-gold font-bold bg-amber-50/70"
+                    : "text-slate-700 hover:text-gold hover:bg-slate-50"
+                }`}
+              >
+                {link.label}
+                {isActive && (
+                  <span className="absolute bottom-1 left-3.5 right-3.5 h-0.5 bg-gold rounded-full" />
+                )}
+              </a>
+            );
+          })}
         </div>
 
         {/* Quick Consultation Button on Desktop */}
-        <div className="hidden lg:flex items-center">
+        <div className="hidden lg:flex items-center shrink-0">
           <a
             href="https://wa.me/6281234567890?text=Assalamu'alaikum%20Admin%20KSA%20Tour,%20saya%20ingin%20konsultasi%20paket%20umrah"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-4 py-2 bg-gradient-to-r from-gold to-amber-400 text-slate-950 font-bold text-xs rounded-xl hover:brightness-110 transition-all shadow-xs flex items-center gap-2"
+            className="px-4 py-2.5 bg-gradient-to-r from-gold to-amber-400 text-slate-950 font-bold text-xs rounded-xl hover:brightness-110 transition-all shadow-xs flex items-center gap-2"
           >
             <PhoneCall size={14} /> Hubungi Kami
           </a>
@@ -67,7 +75,7 @@ export default function Navbar() {
 
         <button
           onClick={() => setOpen((v) => !v)}
-          className="md:hidden text-slate-800 hover:text-gold p-1"
+          className="md:hidden text-slate-800 hover:text-gold p-1.5 rounded-lg hover:bg-slate-100 transition-colors"
           aria-label="Toggle menu"
         >
           {open ? <X size={24} /> : <Menu size={24} />}
