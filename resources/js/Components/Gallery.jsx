@@ -76,10 +76,10 @@ export default function Gallery({ photos = [] }) {
               <Images size={26} className="text-gold" />
             </div>
             <p className="font-heading font-bold text-slate-900 text-lg mb-2">
-              Album keberangkatan masih kosong
+              Belum ada album keberangkatan
             </p>
             <p className="text-slate-500 text-sm leading-relaxed">
-              Foto dokumentasi keberangkatan dapat ditambahkan melalui <strong>Dashboard Admin</strong> di menu <code>/admin</code>.
+              Dokumentasi foto perjalanan jamaah akan segera ditampilkan di halaman ini.
             </p>
           </div>
         ) : (
@@ -98,11 +98,11 @@ export default function Gallery({ photos = [] }) {
                   <div
                     key={album.id || i}
                     onClick={() => setActiveAlbumIndex(i)}
-                    className="min-w-[300px] sm:min-w-[350px] md:min-w-[400px] max-w-[420px] snap-start bg-white border border-gray-200/80 rounded-3xl overflow-hidden shadow-md hover:shadow-2xl hover:border-gold/60 transition-all duration-500 flex flex-col justify-between group cursor-pointer transform hover:-translate-y-1.5"
+                    className="min-w-[320px] sm:min-w-[380px] md:min-w-[440px] max-w-[460px] snap-start bg-white border border-gray-200/80 rounded-3xl overflow-hidden shadow-md hover:shadow-2xl hover:border-gold/60 transition-all duration-500 flex flex-col justify-between group cursor-pointer transform hover:-translate-y-1.5"
                   >
                     <div>
-                      {/* Interactive Image Stage */}
-                      <div className="relative aspect-[4/3] bg-slate-950 overflow-hidden">
+                      {/* Interactive Image Stage (Larger Photo Area) */}
+                      <div className="relative h-64 sm:h-72 md:h-80 bg-slate-950 overflow-hidden">
                         <img
                           src={albumImages[0]}
                           alt={album.title || album.alt}
@@ -117,29 +117,29 @@ export default function Gallery({ photos = [] }) {
 
                         {/* Top Left: Departure Date Badge */}
                         {album.departureDate && (
-                          <span className="absolute top-3.5 left-3.5 bg-slate-950/85 backdrop-blur-md border border-gold/50 text-gold text-xs font-extrabold px-3 py-1.5 rounded-xl z-10 shadow-lg flex items-center gap-1.5">
+                          <span className="absolute top-3.5 left-3.5 bg-slate-950/85 backdrop-blur-md border border-gold/50 text-gold text-xs font-extrabold px-3.5 py-1.5 rounded-xl z-10 shadow-lg flex items-center gap-1.5">
                             <Calendar size={13} /> {album.departureDate}
                           </span>
                         )}
 
                         {/* Top Right: Total Photos Count Badge */}
-                        <span className="absolute top-3.5 right-3.5 bg-slate-950/85 backdrop-blur-md border border-white/20 text-white text-xs font-extrabold px-3 py-1.5 rounded-xl z-10 shadow-lg flex items-center gap-1.5">
+                        <span className="absolute top-3.5 right-3.5 bg-slate-950/85 backdrop-blur-md border border-white/20 text-white text-xs font-extrabold px-3.5 py-1.5 rounded-xl z-10 shadow-lg flex items-center gap-1.5">
                           <Layers size={14} className="text-gold animate-pulse" /> {totalImg} Foto
                         </span>
 
                         {/* Mini Thumbnail Stack Preview Indicator */}
                         {totalImg > 1 && (
-                          <div className="absolute bottom-3 left-3 z-10 flex items-center -space-x-2">
+                          <div className="absolute bottom-3.5 left-3.5 z-10 flex items-center -space-x-2">
                             {albumImages.slice(0, 3).map((img, idx) => (
                               <div
                                 key={idx}
-                                className="w-8 h-8 rounded-lg overflow-hidden border-2 border-white/80 shadow-md transform transition-transform group-hover:translate-x-1"
+                                className="w-9 h-9 rounded-lg overflow-hidden border-2 border-white/90 shadow-md transform transition-transform group-hover:translate-x-1"
                               >
                                 <img src={img} alt="thumb" className="w-full h-full object-cover" />
                               </div>
                             ))}
                             {totalImg > 3 && (
-                              <div className="w-8 h-8 rounded-lg bg-slate-950/90 text-gold text-[10px] font-black flex items-center justify-center border-2 border-white/80 shadow-md">
+                              <div className="w-9 h-9 rounded-lg bg-slate-950/90 text-gold text-[11px] font-black flex items-center justify-center border-2 border-white/90 shadow-md">
                                 +{totalImg - 3}
                               </div>
                             )}
@@ -160,16 +160,20 @@ export default function Gallery({ photos = [] }) {
                         </div>
                       </div>
 
-                      {/* Content Body */}
+                      {/* Content Body with Dedicated Explanation Box */}
                       <div className="p-6">
-                        <h3 className="font-heading font-extrabold text-slate-900 text-lg leading-snug group-hover:text-gold transition-colors line-clamp-2">
+                        <h3 className="font-heading font-extrabold text-slate-900 text-lg sm:text-xl leading-snug group-hover:text-gold transition-colors">
                           {album.title || album.alt}
                         </h3>
-                        {album.description && (
-                          <p className="text-slate-600 text-xs sm:text-sm mt-2 line-clamp-2 leading-relaxed font-medium">
-                            {album.description}
+                        <div className="mt-3 bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5">
+                          <span className="text-[10px] font-extrabold uppercase tracking-wider text-gold block mb-1">
+                            Keterangan Keberangkatan
+                          </span>
+                          <p className="text-slate-600 text-xs sm:text-sm line-clamp-3 leading-relaxed font-medium">
+                            {album.description ||
+                              "Dokumentasi perjalanan ibadah dan kebersamaan jamaah KSA Tour Travel di Tanah Suci."}
                           </p>
-                        )}
+                        </div>
                       </div>
                     </div>
 

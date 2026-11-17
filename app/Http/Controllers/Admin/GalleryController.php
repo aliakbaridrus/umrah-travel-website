@@ -125,6 +125,23 @@ class GalleryController extends Controller
 
     public function destroy(Gallery $gallery)
     {
+        $paths = is_array($gallery->images) ? $gallery->images : [];
+        if ($gallery->image_path && !in_array($gallery->image_path, $paths)) {
+            $paths[] = $gallery->image_path;
+        }
+
+        foreach ($paths as $path) {
+            $fullPath = public_path(ltrim($path, '/'));
+            $filename = basename($fullPath);
+            if (
+                File::exists($fullPath) &&
+                !str_starts_with($filename, 'logo_') &&
+                !str_starts_with($filename, 'hero-')
+            ) {
+                File::delete($fullPath);
+            }
+        }
+
         $gallery->delete();
 
         return back()->with('success', 'Foto galeri berhasil dihapus.');

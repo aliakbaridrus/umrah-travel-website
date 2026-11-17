@@ -97,121 +97,147 @@ export default function Lightbox({ photos, index, onClose, onNavigate }) {
 
   return (
     <div
-      className="fixed inset-0 z-[100] bg-slate-950/95 backdrop-blur-xl flex flex-col justify-between p-4 sm:p-6 select-none animate-fadeIn"
+      className="fixed inset-0 z-[100] bg-slate-950/95 backdrop-blur-xl flex items-center justify-center p-3 sm:p-6 select-none animate-fadeIn overflow-y-auto"
       onClick={onClose}
     >
-      {/* Top Header Bar */}
+      {/* Main Album Modal Container */}
       <div
-        className="flex items-center justify-between z-20 w-full max-w-6xl mx-auto"
+        className="w-full max-w-6xl bg-slate-900/90 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl flex flex-col lg:flex-row my-auto max-h-[94vh]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3">
-          {currentAlbum.departureDate && (
-            <span className="bg-gradient-to-r from-gold/20 to-amber-400/20 border border-gold/50 text-gold text-xs font-extrabold px-3.5 py-1.5 rounded-full flex items-center gap-1.5 shadow-lg">
-              <Calendar size={13} /> {currentAlbum.departureDate}
+        {/* LEFT / TOP: Large Photo Stage */}
+        <div
+          className="relative flex-1 bg-slate-950 flex items-center justify-center min-h-[340px] sm:min-h-[480px] lg:min-h-[600px] p-4 sm:p-8 overflow-hidden"
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={handleTouchEnd}
+        >
+          {/* Top Floating Counter Badge on Mobile/Desktop */}
+          <div className="absolute top-4 left-4 z-20 flex items-center gap-2">
+            <span className="bg-slate-900/90 backdrop-blur-md border border-gold/40 text-gold text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-lg flex items-center gap-1.5">
+              <Layers size={13} /> Foto {subIndex + 1} dari {allImages.length}
             </span>
-          )}
-          <div className="hidden sm:block">
-            <h4 className="text-white font-extrabold text-sm sm:text-base leading-snug truncate max-w-md">
-              {currentAlbum.title || currentAlbum.alt}
-            </h4>
           </div>
-        </div>
 
-        <div className="flex items-center gap-3">
-          <span className="bg-slate-900 border border-slate-700 text-gold text-xs font-black px-3 py-1 rounded-full">
-            {subIndex + 1} / {allImages.length} Foto
-          </span>
-
+          {/* Mobile Close Button */}
           <button
             onClick={onClose}
             aria-label="Tutup Galeri"
-            className="w-10 h-10 rounded-full bg-slate-900/90 border border-slate-700 hover:border-gold hover:bg-gold text-slate-300 hover:text-slate-950 flex items-center justify-center transition-all duration-300 cursor-pointer shadow-lg active:scale-95"
+            className="lg:hidden absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-slate-900/90 border border-slate-700 hover:border-gold hover:bg-gold text-slate-300 hover:text-slate-950 flex items-center justify-center transition-all duration-300 cursor-pointer shadow-lg"
           >
             <X size={20} />
           </button>
-        </div>
-      </div>
 
-      {/* Center Image Stage with Animated Transitions & Touch Swiper */}
-      <div
-        className="relative flex-1 flex items-center justify-center my-3 overflow-hidden"
-        onClick={(e) => e.stopPropagation()}
-        onTouchStart={handleTouchStart}
-        onTouchMove={handleTouchMove}
-        onTouchEnd={handleTouchEnd}
-      >
-        {/* Left Arrow Button */}
-        <button
-          onClick={goPrev}
-          aria-label="Foto Sebelumnya"
-          className="absolute left-2 sm:left-6 z-20 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-slate-950/70 hover:bg-gold text-white hover:text-slate-950 border border-white/20 hover:border-gold backdrop-blur-md flex items-center justify-center transition-all duration-300 shadow-2xl cursor-pointer hover:scale-105 active:scale-95"
-        >
-          <ChevronLeft size={28} />
-        </button>
+          {/* Left Arrow Button */}
+          <button
+            onClick={goPrev}
+            aria-label="Foto Sebelumnya"
+            className="absolute left-3 sm:left-5 z-20 w-11 h-11 sm:w-13 sm:h-13 rounded-2xl bg-slate-900/80 hover:bg-gold text-white hover:text-slate-950 border border-white/15 hover:border-gold backdrop-blur-md flex items-center justify-center transition-all duration-300 shadow-2xl cursor-pointer hover:scale-105 active:scale-95"
+          >
+            <ChevronLeft size={26} />
+          </button>
 
-        {/* Main Photo with Dynamic Fade/Slide Animation */}
-        <div className="relative max-h-[68vh] max-w-[94vw] sm:max-w-[82vw] flex items-center justify-center">
-          <img
-            key={`${index}-${subIndex}`}
-            src={currentImageSrc}
-            alt={currentAlbum.title || currentAlbum.alt}
-            className={`max-h-[68vh] max-w-full rounded-2xl sm:rounded-3xl shadow-2xl object-contain border border-white/15 transition-all duration-300 ${
-              isAnimating
-                ? slideDirection === "next"
-                  ? "opacity-50 scale-95 translate-x-4"
-                  : "opacity-50 scale-95 -translate-x-4"
-                : "opacity-100 scale-100 translate-x-0"
-            }`}
-          />
-        </div>
-
-        {/* Right Arrow Button */}
-        <button
-          onClick={goNext}
-          aria-label="Foto Berikutnya"
-          className="absolute right-2 sm:right-6 z-20 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-slate-950/70 hover:bg-gold text-white hover:text-slate-950 border border-white/20 hover:border-gold backdrop-blur-md flex items-center justify-center transition-all duration-300 shadow-2xl cursor-pointer hover:scale-105 active:scale-95"
-        >
-          <ChevronRight size={28} />
-        </button>
-      </div>
-
-      {/* Bottom Bar: Thumbnail Reel & Caption */}
-      <div
-        className="z-20 w-full max-w-4xl mx-auto flex flex-col items-center gap-3"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Caption Banner */}
-        {currentAlbum.description && (
-          <p className="text-slate-300 text-xs sm:text-sm font-medium bg-slate-900/80 border border-slate-800 backdrop-blur-md px-5 py-2.5 rounded-2xl text-center max-w-2xl leading-relaxed shadow-lg">
-            {currentAlbum.description}
-          </p>
-        )}
-
-        {/* Interactive Thumbnail Reel (Bisa Diklik & Geser) */}
-        {allImages.length > 1 && (
-          <div className="flex items-center gap-2.5 overflow-x-auto py-2 px-3 bg-slate-900/90 rounded-2xl border border-slate-800 backdrop-blur-md max-w-full no-scrollbar">
-            {allImages.map((img, i) => (
-              <button
-                key={i}
-                onClick={() => triggerSlide(i, i > subIndex ? "next" : "prev")}
-                className={`relative aspect-square w-12 sm:w-14 rounded-xl overflow-hidden shrink-0 border-2 transition-all duration-300 cursor-pointer ${
-                  subIndex === i
-                    ? "border-gold scale-110 shadow-lg shadow-gold/30"
-                    : "border-transparent opacity-60 hover:opacity-100 hover:border-white/40"
-                }`}
-                aria-label={`Lihat foto ${i + 1}`}
-              >
-                <img src={img} alt={`thumb-${i}`} className="w-full h-full object-cover" />
-              </button>
-            ))}
+          {/* Main Photo — Scaled Larger */}
+          <div className="w-full h-[46vh] sm:h-[60vh] lg:h-[72vh] flex items-center justify-center">
+            <img
+              key={`${index}-${subIndex}`}
+              src={currentImageSrc}
+              alt={currentAlbum.title || currentAlbum.alt}
+              className={`w-full h-full max-h-[46vh] sm:max-h-[60vh] lg:max-h-[72vh] rounded-2xl object-contain transition-all duration-300 ${
+                isAnimating
+                  ? slideDirection === "next"
+                    ? "opacity-50 scale-95 translate-x-4"
+                    : "opacity-50 scale-95 -translate-x-4"
+                  : "opacity-100 scale-100 translate-x-0"
+              }`}
+            />
           </div>
-        )}
 
-        {/* Indicator subtext */}
-        <p className="text-slate-500 text-[11px] font-semibold">
-          💡 Tips: Geser foto ke samping atau gunakan tombol panah untuk melihat foto lainnya.
-        </p>
+          {/* Right Arrow Button */}
+          <button
+            onClick={goNext}
+            aria-label="Foto Berikutnya"
+            className="absolute right-3 sm:right-5 z-20 w-11 h-11 sm:w-13 sm:h-13 rounded-2xl bg-slate-900/80 hover:bg-gold text-white hover:text-slate-950 border border-white/15 hover:border-gold backdrop-blur-md flex items-center justify-center transition-all duration-300 shadow-2xl cursor-pointer hover:scale-105 active:scale-95"
+          >
+            <ChevronRight size={26} />
+          </button>
+        </div>
+
+        {/* RIGHT / BOTTOM: Dedicated Album Explanation & Thumbnail Panel */}
+        <div className="w-full lg:w-[390px] xl:w-[420px] bg-slate-900 border-t lg:border-t-0 lg:border-l border-slate-800 p-5 sm:p-7 flex flex-col justify-between overflow-y-auto">
+          <div>
+            {/* Top Bar with Date Badge & Close Button */}
+            <div className="flex items-start justify-between gap-3 mb-4">
+              {currentAlbum.departureDate ? (
+                <span className="bg-gradient-to-r from-gold/20 to-amber-400/20 border border-gold/50 text-gold text-xs font-extrabold px-3.5 py-1.5 rounded-xl inline-flex items-center gap-1.5 shadow-sm">
+                  <Calendar size={13} /> {currentAlbum.departureDate}
+                </span>
+              ) : (
+                <span className="bg-gold/15 border border-gold/40 text-gold text-xs font-extrabold px-3.5 py-1.5 rounded-xl inline-flex items-center gap-1.5">
+                  <Sparkles size={13} /> Dokumentasi Resmi
+                </span>
+              )}
+
+              <button
+                onClick={onClose}
+                aria-label="Tutup Galeri"
+                className="hidden lg:flex w-9 h-9 rounded-xl bg-slate-800/90 border border-slate-700 hover:border-gold hover:bg-gold text-slate-300 hover:text-slate-950 items-center justify-center transition-all duration-300 cursor-pointer shrink-0"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            {/* Album Title */}
+            <h3 className="font-heading text-white font-extrabold text-xl sm:text-2xl leading-snug">
+              {currentAlbum.title || currentAlbum.alt}
+            </h3>
+
+            <div className="w-12 h-1 bg-gold rounded-full my-4" />
+
+            {/* Album Explanation / Description Card */}
+            <div className="bg-slate-950/70 border border-slate-800/90 rounded-2xl p-4 sm:p-5 mb-5">
+              <p className="text-[11px] font-extrabold uppercase tracking-wider text-gold mb-2 flex items-center gap-1.5">
+                <Sparkles size={12} /> Penjelasan & Keterangan Album
+              </p>
+              <p className="text-slate-200 text-sm leading-relaxed whitespace-pre-line font-normal">
+                {currentAlbum.description ||
+                  "Dokumentasi perjalanan dan kebersamaan jamaah KSA Tour Travel selama menjalankan rangkaian ibadah di Tanah Suci."}
+              </p>
+            </div>
+          </div>
+
+          {/* Bottom Section: Thumbnail Strip & Navigation Hint */}
+          <div className="pt-3 border-t border-slate-800/80">
+            {allImages.length > 1 && (
+              <div className="mb-3">
+                <p className="text-xs font-bold text-slate-400 mb-2.5 flex items-center justify-between">
+                  <span>Daftar Foto dalam Album Ini</span>
+                  <span className="text-gold">{subIndex + 1}/{allImages.length}</span>
+                </p>
+                <div className="flex items-center gap-2.5 overflow-x-auto pb-2 pt-1 no-scrollbar">
+                  {allImages.map((img, i) => (
+                    <button
+                      key={i}
+                      onClick={() => triggerSlide(i, i > subIndex ? "next" : "prev")}
+                      className={`relative aspect-square w-14 sm:w-16 rounded-xl overflow-hidden shrink-0 border-2 transition-all duration-300 cursor-pointer ${
+                        subIndex === i
+                          ? "border-gold scale-105 shadow-md shadow-gold/30"
+                          : "border-transparent opacity-55 hover:opacity-100 hover:border-white/40"
+                      }`}
+                      aria-label={`Lihat foto ${i + 1}`}
+                    >
+                      <img src={img} alt={`thumb-${i}`} className="w-full h-full object-cover" />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <p className="text-slate-400 text-[11px] font-medium flex items-center justify-between">
+              <span>💡 Gunakan tombol panah / klik foto kecil untuk mengganti</span>
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   );
